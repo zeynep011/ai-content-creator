@@ -25,5 +25,4 @@ outputs/
 # Editor and OS files
 .DS_Store
 Thumbs.db
-.vscode/
 .idea/

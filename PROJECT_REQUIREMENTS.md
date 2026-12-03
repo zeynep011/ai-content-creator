@@ -1,43 +1,924 @@
 # Project Requirements
 
-## Project Scope
+## 1. Project Summary
 
-AI Content Creator is a Python project for generating brand-aligned content with
-support from structured knowledge bases and large language models.
+- **Project name:** Parenting Psychology Myth Buster
+- **Team members:** Yasaman, Momina, Zeinap
+- **Client:** Fictional child psychology practice.
+- **Target users:** Child psychology professionals and parenting content creators.
+- **Target audience:** Parents and caregivers of children aged 3–12.
 
-The project will organize brand guidance, product information, past content,
-market trends, and competitor analysis so generated content can be grounded in
-approved source material.
+- **Problem we are solving:**
+  Parents encounter contradictory parenting advice and struggle to
+  distinguish popular beliefs from scientific evidence. Psychology
+  professionals spend significant time researching, creating and
+  reviewing credible educational content.
 
-## Core Requirements
+- **Project goal:**
+  Develop an AI-powered content creation workflow that combines
+  approved company documents, scientific research and reusable
+  prompt templates to generate credible, distinctive, evidence-based
+  and brand-aligned Instagram posts addressing common parenting myths.
 
-- Provide a clean Python project structure for a beginner-friendly content
-  generation application.
-- Store primary knowledge base materials such as brand guidelines, product
-  specifications, and past content.
-- Store secondary knowledge base materials such as market trends and competitor
-  analysis.
-- Use prompt templates to create consistent content generation instructions.
-- Include a document processing layer for preparing source materials.
-- Include a knowledge base layer for reading and retrieving relevant context.
-- Include a content pipeline layer for coordinating the full generation flow.
-- Include an LLM integration layer for future model API calls.
-- Keep secrets out of version control by using environment variables.
-- Avoid implementing application behavior until the scaffold is ready.
+- **Business value:**
+  - Reduce manual research and content creation time.
+  - Reinforce professional credibility.
+  - Maintain brand consistency.
+  - Build audience trust.
+  - Attract potential clients.
+  - Avoid generic and low-quality AI-generated content.
 
-## Initial Deliverables
+### Success Criteria
 
-- Create all required folders and files.
-- Add short placeholders that explain each file's purpose.
-- Add Python dependencies to `requirements.txt`.
-- Add `.env.example` for required environment variables.
-- Add `.gitignore` rules that exclude `.env` and common Python artifacts.
-- Preserve the existing `README.md`.
+- Successfully process both Markdown knowledge bases.
+- Generate a structured content brief and Instagram post.
+- Provide traceable scientific references.
+- Demonstrate a functional document-to-content generation pipeline.
+- Demonstrate meaningful differentiation from generic ChatGPT.
+- Demonstrate the five simplified pipeline stages, including
+  on-demand Europe PMC retrieval and feedback-based refinement
+  as the intended MVP extension.
+- Meet mandatory acceptance criteria and human review requirements.
 
-## Out of Scope For This Setup Step
 
-- No application implementation.
-- No live LLM API calls.
-- No document parsing logic.
-- No user interface.
-- No database or vector store setup.
+## 2. Scope
+
+### Must Have
+
+- [ ] One fictional child psychology practice.
+- [ ] One validated predefined parenting myth for the initial prototype.
+- [ ] One English Instagram post as the sole content format. The MVP produces a text draft for one post; image and carousel generation are out of scope.
+- [ ] Simple command-line interface (CLI).
+
+- [ ] **Primary Knowledge Base:**
+  Create company-specific Markdown documents containing:
+  - Brand identity and guidelines.
+  - Tone of voice and editorial principles.
+  - Psychological services and professional expertise.
+  - Therapeutic methodology and parenting philosophy.
+  - Approved or illustrative content examples.
+  - Business objectives and content strategy.
+  - Company-specific terminology and messaging.
+
+- [ ] **Secondary Research Layer:**
+  Create Markdown documents containing:
+  - Scientific research relevant to predefined parenting myths.
+  - Scientific publication titles and authors.
+  - Publication dates.
+  - DOI, PMID or source links.
+  - Available abstracts or authorised research excerpts.
+  - Research findings and limitations.
+  - Age applicability and evidence type.
+  - Stable scientific source IDs.
+
+- [ ] **Document Processing:**
+  Read, parse and validate Markdown documents from both
+  knowledge bases.
+
+- [ ] **LLM API Integration:**
+  Integrate OpenAI API using credentials configured through
+  environment variables.
+
+- [ ] **Prompt Engineering Templates:**
+  Create three reusable prompt templates:
+  - Content brief and myth analysis.
+  - Instagram post text generation.
+  - Content quality review.
+
+- [ ] **Content Generation:**
+  Generate a structured content brief and Instagram post
+  using both knowledge bases.
+
+- [ ] **Scientific Credibility:**
+  Validate source references, acknowledge research limitations
+  and stop content generation when evidence is insufficient.
+
+- [ ] **Uniqueness Demonstration:**
+  Compare generic ChatGPT-generated content with content
+  generated using customised knowledge bases and prompt templates.
+
+- [ ] **Basic Pipeline:**
+  Implement a functional document-to-content generation workflow.
+
+- [ ] **Human Review:**
+  Include human verification of scientific accuracy,
+  brand consistency and content quality.
+
+- [ ] **Testing:**
+  Implement unit tests, integration tests and content
+  evaluation.
+
+- [ ] **Specs-Driven Development:**
+  Maintain PROJECT_REQUIREMENTS.md, functional requirements,
+  acceptance criteria, Kanban cards, prompt tracking,
+  change log and project documentation.
+
+
+### Should Have
+
+The following features represent the intended MVP extension
+after the initial prototype is functional.
+
+- [ ] Integrate Europe PMC API for on-demand scientific
+  research retrieval.
+
+- [ ] Retrieve and refresh scientific evidence while preserving
+  source metadata.
+
+- [ ] Implement the Monitor stage.
+
+- [ ] Implement the Iterate stage using human feedback.
+
+- [ ] Demonstrate one feedback-based content regeneration.
+
+- [ ] Complete the full pipeline:
+
+  Document → Monitor → Brief → Publish → Iterate
+
+- [ ] Expand from one validated parenting myth to all three
+  predefined myths.
+
+Europe PMC feasibility should be tested early.
+
+If automated research retrieval is not feasible, curated
+manual research may be used as a contingency following
+a documented team decision.
+
+
+### Could Have
+
+- [ ] Create a simple Gradio user interface.
+- [ ] Allow users to enter custom parenting myths if
+  evidence relevance and sufficiency can be controlled.
+
+
+### Out of Scope
+
+- NewsAPI integration.
+- Crossref integration.
+- Multiple LLM providers.
+- Multiple content formats.
+- Instagram carousel and image generation.
+- Automated public publication.
+- Continuous news and trend monitoring.
+- Retrieval-Augmented Generation (RAG).
+- Vector databases and embeddings.
+- Model fine-tuning.
+- Automated quality-scoring dashboards.
+- Advanced automated API cost tracking.
+- Processing confidential patient or client information.
+- Personalised psychological diagnosis or treatment.
+
+
+### Predefined Parenting Myths
+
+The application will investigate the following three
+predefined parenting myths for parents and caregivers
+of children aged 3–12.
+
+| ID | Category | Parenting Myth |
+|----|----------|----------------|
+| M-001 | Praise and Motivation | Praising children for being smart makes them more motivated to learn. |
+| M-002 | Discipline and Behaviour | Spanking reduces children's behavioural problems. |
+| M-003 | Emotional Development | Helping children understand their emotions makes behavioural problems worse. |
+
+### Scientific Research Keywords
+
+| Myth ID | Europe PMC Search Keywords |
+|---------|---------------------------|
+| M-001 | Intelligence praise, effort praise, child motivation |
+| M-002 | Spanking, child behavioural outcomes, corporal punishment |
+| M-003 | Emotion socialization, parenting interventions, child behavioural adjustment |
+
+The first myth will be selected based on scientific evidence
+availability and relevance.
+
+The application must not assume that every parenting myth
+is necessarily false.
+
+Scientific conclusions must not be predefined or hardcoded.
+
+Research findings must be relevant to the specific age group
+being discussed within the target audience of ages 3–12. Do not
+generalise findings beyond the population studied.
+
+
+### Primary Knowledge Base
+
+The Primary Knowledge Base represents the identity, expertise,
+editorial guidelines and business objectives of the fictional
+child psychology practice.
+
+| File | Required Content |
+|------|------------------|
+| brand_guidelines.md | Brand identity, mission, values, target audience, tone of voice, editorial principles, business objectives, terminology and proposed visual identity. |
+| product_specs.md | Fictional psychological services, professional expertise, therapeutic philosophy, parenting methodology and professional boundaries. |
+| past_content/ | At least one team-approved reference Instagram caption demonstrating the desired writing style and content structure. |
+
+The primary knowledge base must distinguish illustrative
+examples from actual historical content.
+
+Do not fabricate professional credentials, testimonials
+or historical content performance.
+
+
+### Secondary Research Layer
+
+The Secondary Research Layer contains external scientific
+evidence relevant to the selected parenting myths.
+
+The main research document is:
+
+- research.md
+
+Each scientific research record should contain:
+
+- Stable source ID.
+- Parenting myth ID.
+- Article title.
+- Authors, where available.
+- Publication year, where available.
+- DOI, PMID or source URL.
+- Available abstract or authorised excerpt.
+- Research findings.
+- Research limitations, where known.
+- Evidence type, where known.
+- Relevant age group.
+- Retrieval date.
+
+Predefined myth configurations and search keywords must
+be stored separately from research records.
+
+Refreshing scientific research must not overwrite
+predefined myth configurations.
+
+External parenting trends and parental concerns may
+inform topic selection but must not be treated as
+scientific evidence.
+
+
+### Editorial Principles
+
+The application must follow the six editorial principles
+defined for the project.
+
+1. **Myth-busting:**
+   Examine common parenting beliefs without assuming
+   they are false.
+
+2. **Storytelling:**
+   Introduce research through relatable and scientifically
+   consistent parenting scenarios.
+
+3. **Scientific credibility:**
+   Include traceable scientific findings, references
+   and research limitations.
+
+4. **Distinctive perspective:**
+   Reflect the fictional practice's approved parenting
+   philosophy and professional approach.
+
+5. **Natural voice:**
+   Communicate like a psychology professional addressing
+   parents rather than an AI summarising research.
+
+6. **Avoiding AI slop:**
+   Avoid generic introductions, repetitive structures,
+   unnecessary filler, superficial reassurance and
+   vague scientific claims.
+
+
+### Hivemind Strategies
+
+- **Human in the loop:**
+  Include manual review, feedback, refinement and approval.
+
+- **Style variation:**
+  Vary tone, structure and storytelling approaches within
+  the Instagram post format.
+
+- **Contextual placement:**
+  Include the practice's parenting philosophy and relevant
+  scientific evidence from both knowledge bases.
+
+- **Iterative prompt engineering:**
+  Test and refine prompts, document improvements and
+  compare results with generic ChatGPT.
+
+
+### Instagram Post Output Requirements
+
+Each generated Instagram post should include:
+
+- Engaging headline.
+- Introduction to the parenting myth.
+- Relatable parenting scenario.
+- Scientific explanation.
+- Age-specific considerations.
+- Practical takeaway for parents.
+- Relevant research limitations.
+- Traceable scientific references.
+- Educational disclaimer.
+- Three to five relevant hashtags.
+
+**Language:** English.
+
+**Target audience:** Parents and caregivers of children aged 3–12.
+The specific ages addressed in each post must be validated against
+the selected evidence.
+
+**Proposed maximum length:** 2,200 characters for the post text,
+including headline, caption, disclaimer and hashtags.
+
+Full scientific reference metadata may be stored alongside
+the draft if it cannot fit within the caption.
+
+Every Instagram caption must include the following disclaimer:
+
+"This content is educational and does not constitute clinical advice."
+
+Generated Instagram posts must remain drafts pending
+human review.
+
+Image generation, carousel creation and automated
+Instagram publication are not included in the MVP.
+
+
+## 3. Functional Requirements
+
+Core = Initial prototype and mandatory functionality.
+
+Target = Intended MVP extension after the core is functional.
+
+A and B represent provisional development workstreams.
+Named responsibilities must be agreed by the team.
+
+| ID | Requirement | Acceptance Criteria | Trello Card |
+|----|-------------|---------------------|-------------|
+| FR-01 | Primary Knowledge Base - Core | Brand guidelines, product specifications and at least one approved reference caption are available. All six editorial principles and required brand fields are included. | TODO |
+| FR-02 | Research Feasibility - Core | Relevant scientific evidence is identified for at least one predefined myth. Evidence relevance, age applicability and Europe PMC response are tested. | TODO |
+| FR-03 | Research API Wrapper - Target | Europe PMC retrieves abstracts and citation metadata. Missing fields, timeouts and API errors are handled. Mocked failure tests pass. | TODO |
+| FR-04 | Secondary Knowledge Base - Core | Scientific evidence is saved in research.md with source metadata preserved. Research refreshes do not overwrite predefined myth configurations. | TODO |
+| FR-05 | Document Processor - Core | Markdown documents from both knowledge bases are successfully loaded and parsed. Missing, empty or unreadable files produce clear errors. | TODO |
+| FR-06 | LLM Integration - Core | Valid OpenAI API credentials return a valid response. API failures and invalid outputs are handled appropriately. | TODO |
+| FR-07 | Monitor - Target | Relevant research is retrieved or refreshed on demand. Insufficient evidence is identified and generation stops when necessary. | TODO |
+| FR-08 | Brief Generation - Core | A structured content brief is generated with scientific findings, limitations, valid source IDs and age applicability. | TODO |
+| FR-09 | Prompt Templates - Core | Three reusable prompt templates are available and reviewed against editorial principles, brand guidelines and safety requirements. | TODO |
+| FR-10 | Instagram Post Generation - Core | A readable text draft for one Instagram post is generated and saved. Required fields, length, disclaimer, hashtags and citation IDs are validated. | TODO |
+| FR-11 | Iterate - Target | At least one feedback-based content regeneration is demonstrated. Evidence accuracy and brand alignment are rechecked. | TODO |
+| FR-12 | Pipeline Integration - Core / Target | The basic pipeline runs successfully. The target extension integrates Monitor and Iterate. Insufficient evidence stops content generation. | TODO |
+| QA-01 | Scientific Credibility | Human reviewers verify substantive scientific claims, sources, limitations and age applicability. No fabricated references or unsupported claims remain. | TODO |
+| QA-02 | Uniqueness Testing | Generic and customised Instagram posts are compared using the same myth, audience and content format. Meaningful differentiation is documented. | TODO |
+| QA-03 | Technical Testing | Relevant unit and integration tests pass. Each team member can run the application successfully. | TODO |
+
+
+### Application Workflow
+
+#### Stage 1: Document
+
+- Load primary knowledge base Markdown documents.
+- Load secondary knowledge base research documents.
+- Validate required files.
+- Distinguish approved company information from
+  external scientific evidence.
+
+#### Stage 2: Monitor
+
+- Select a predefined parenting myth.
+- Retrieve relevant scientific research through Europe PMC.
+- Validate scientific evidence and age applicability.
+- Preserve citation metadata.
+- Store relevant research in the secondary knowledge base.
+- Stop content generation if evidence is insufficient.
+
+Approved curated research may be used as a contingency
+following a documented team decision.
+
+#### Stage 3: Brief
+
+Generate a structured content brief containing:
+
+- Selected parenting myth.
+- Target audience and applicable age group.
+- Evidence assessment.
+- Scientific findings.
+- Research limitations.
+- Scientific source IDs.
+- Suggested content angle.
+- Practice-specific parenting perspective.
+
+#### Stage 4: Publish
+
+- Generate an Instagram headline and caption.
+- Include relatable storytelling.
+- Include relevant scientific findings.
+- Include practical takeaways.
+- Include traceable scientific references.
+- Include the required disclaimer.
+- Generate three to five relevant hashtags.
+- Validate the Instagram post requirements.
+- Save the generated content as a draft.
+
+Publish refers to preparing content for human review,
+not automatically posting it on Instagram.
+
+#### Stage 5: Iterate
+
+- Collect human feedback.
+- Regenerate or refine the Instagram post.
+- Recheck scientific claims and references.
+- Recheck brand alignment.
+- Preserve relevant research limitations.
+
+
+### Evidence Assessment
+
+The application should assess the selected parenting myth
+based on available scientific evidence.
+
+Suggested assessment categories:
+
+- Supported.
+- Partially supported.
+- Not supported.
+- Insufficient evidence.
+
+The application must not force a scientific conclusion.
+
+If relevant evidence is insufficient, content generation
+must stop and explain the evidence gap.
+
+
+### Uniqueness Evaluation
+
+Compare the customised application output with generic
+ChatGPT output using:
+
+- The same parenting myth.
+- The same target audience and applicable age group.
+- The same Instagram post format.
+- Comparable content length.
+- The same LLM model where possible.
+
+Both prompts and generated outputs must be saved
+for comparison.
+
+| Evaluation Criterion | Description |
+|----------------------|-------------|
+| Specificity | Content provides meaningful and topic-specific information rather than generic advice. |
+| Storytelling | Content includes relatable and scientifically consistent parenting scenarios. |
+| Brand Voice | Content reflects the fictional psychology practice's tone, philosophy and terminology. |
+| Evidence Fidelity and Nuance | Scientific claims accurately reflect the available evidence, limitations and age applicability. |
+
+Proposed scoring system:
+
+- 0 = Not met.
+- 1 = Partially met.
+- 2 = Met.
+
+Proposed success threshold:
+
+- The customised output exceeds the generic output's
+  total score.
+- Evidence fidelity receives a score of 2.
+- No scientific or safety violations are present.
+
+All six editorial principles and four Hivemind strategies
+must also be explicitly reviewed and documented.
+
+The scoring threshold is subject to team approval.
+
+AI-generated evaluations may support the assessment,
+but human reviewers make the final decision.
+
+
+### MVP Acceptance Criteria
+
+- [ ] Primary Knowledge Base documents are created and approved.
+- [ ] Secondary Knowledge Base contains traceable research.
+- [ ] Evidence is validated for at least one predefined myth.
+- [ ] Both Markdown knowledge bases can be loaded successfully.
+- [ ] OpenAI API integration works.
+- [ ] Three reusable prompt templates are functional.
+- [ ] A structured content brief is generated.
+- [ ] A brand-aligned Instagram post is generated.
+- [ ] Scientific references are traceable to supplied sources.
+- [ ] Research limitations and age applicability are considered.
+- [ ] Insufficient evidence stops content generation.
+- [ ] Instagram post requirements are validated.
+- [ ] Generic and customised outputs are compared.
+- [ ] Human review is completed.
+- [ ] Unit and integration tests pass.
+- [ ] Secrets are excluded from version control.
+- [ ] Project documentation and Trello cards are maintained.
+
+### Target MVP Acceptance Criteria
+
+- [ ] Europe PMC retrieves relevant scientific evidence.
+- [ ] Research metadata is preserved.
+- [ ] The Monitor stage retrieves or refreshes evidence.
+- [ ] The Iterate stage generates a feedback-based revision.
+- [ ] All five simplified pipeline stages run successfully.
+- [ ] Additional predefined myths are supported after
+  evidence validation.
+
+
+## 4. Non-Functional Requirements
+
+### Reliability
+
+- Handle missing, invalid or empty Markdown documents.
+- Validate application inputs.
+- Handle missing API credentials.
+- Handle API failures, timeouts and rate limits.
+- Use bounded retries where appropriate.
+- Handle missing scientific research metadata.
+- Reject invalid LLM outputs.
+- Stop content generation when evidence is insufficient.
+- Prevent fabricated scientific references.
+- Avoid unsupported psychological claims.
+- Prevent automatic public publication.
+
+### Privacy and API-Key Handling
+
+- Store API credentials in environment variables.
+- Use a local .env file.
+- Exclude .env from version control using .gitignore.
+- Provide a .env.example file without actual credentials.
+- Do not expose API credentials in prompts or logs.
+- Do not process confidential patient information.
+- Use authorised and appropriately licensed research material.
+
+### Maintainability
+
+- Organise the application into separate Python modules.
+- Use reusable functions and API wrappers.
+- Use reusable Markdown prompt templates.
+- Maintain editable Markdown knowledge bases.
+- Document and pin dependencies in requirements.txt.
+- Maintain shared data contracts and interfaces.
+- Use GitHub for version control.
+- Maintain project documentation and prompt versions.
+- Avoid unnecessary dependencies and technical complexity.
+
+### Usability
+
+- Provide clear application setup instructions.
+- Provide a simple command-line interface.
+- Allow users to select a predefined parenting myth.
+- Display understandable error messages.
+- Generate structured and readable Instagram posts.
+- Save generated outputs in an accessible format.
+
+### Content Quality and Ethics
+
+- Use an empathetic, professional and non-judgmental tone.
+- Distinguish scientific evidence from popular beliefs.
+- Consider children's developmental stages.
+- Acknowledge scientific uncertainty.
+- Avoid one-size-fits-all parenting advice.
+- Avoid fabricated credentials or scientific references.
+- Distinguish illustrative scenarios from actual cases.
+- Do not provide personalised psychological diagnosis.
+- Do not provide individual treatment recommendations.
+- Require human verification of generated content.
+- Require qualified professional approval before any
+  real public publication.
+
+
+### Risk Management
+
+| Risk | Required Handling |
+|------|-------------------|
+| Temporary API failure or rate limits | Use bounded retries and provide clear error messages. |
+| Missing credentials or documents | Identify the issue and stop execution when necessary. |
+| Invalid user input | Validate input and request a valid selection. |
+| Insufficient scientific evidence | Stop content generation and explain the evidence gap. |
+| Fabricated or invalid references | Reject unsupported references and require human verification. |
+| Age-inappropriate scientific claims | Verify the research population and applicability to the relevant ages within the 3–12 target audience. |
+| Invalid LLM output | Attempt bounded correction and reject output if still invalid. |
+| Generic AI-generated content | Test differentiation early and refine prompts. |
+| Copyright and privacy | Use authorised material and exclude confidential information. |
+| Scope creep | Prioritise mandatory features and defer optional features. |
+| API costs | Minimise unnecessary API calls and document usage. |
+
+
+## 5. Kanban / Project Management
+
+- **Board name:** [Cohort code] - Project 2 - Team [name]
+- **Board link:** [Kanban board](https://trello.com/b/YEV7zFYL/kanban-ac)
+- **Workflow columns:** Backlog → Ready → In Progress → Review / Testing → Done
+- **WIP limit:** Maximum two active cards across the team.
+
+### Column Rules
+
+- **Backlog:** Tasks not yet prioritised for implementation.
+- **Ready:** Tasks with defined requirements, dependencies
+  and acceptance criteria.
+- **In Progress:** Tasks actively being implemented.
+- **Review / Testing:** Tasks awaiting peer review or testing.
+- **Done:** Tasks meeting all acceptance criteria and
+  Definition of Done.
+
+
+### Project Management and Technical Work Packages
+
+| ID | Work Package | Owner | Acceptance Criteria | Dependencies |
+|----|--------------|-------|---------------------|--------------|
+| PM-01 | MVP Scope | Team | Scope, audience, first myth, brand philosophy and acceptance thresholds are agreed. | None |
+| PM-02 | Documentation and Submission | Team | README, requirements, logs, Kanban evidence, demo and presentation are maintained. | Ongoing |
+| TECH-01 | Development Setup | A then Team | GitHub, local repositories, Python environment, API credentials and VS Code agent configuration are documented and functional. | None |
+| TECH-02 | Technical Standards | A | AGENTS.md, coding conventions, repository structure, API wrappers and testing framework are established. | TECH-01 |
+| TECH-03 | Data Contracts | A with B | Research, brief and Instagram post schemas, shared interfaces and sample fixtures are approved and tested. | TECH-02, FR-02 |
+
+
+### Functional Work Packages and Dependencies
+
+| ID | Work Package | Owner | Dependencies |
+|----|--------------|-------|--------------|
+| FR-01 | Primary Knowledge Base | B | PM-01 |
+| FR-02 | Research Feasibility | B | PM-01 |
+| FR-03 | Research API Wrapper | A | FR-02, TECH-03 |
+| FR-04 | Secondary Knowledge Base | A | FR-02; FR-03 for live refresh |
+| FR-05 | Document Processor | A | FR-01, FR-04 |
+| FR-06 | LLM Integration | B | TECH-01, TECH-02, TECH-03 |
+| FR-07 | Monitor | A | FR-03, FR-04, FR-05 |
+| FR-08 | Brief Generation | B | FR-05, FR-06, TECH-03 |
+| FR-09 | Prompt Templates | B | FR-01, FR-06 |
+| FR-10 | Instagram Post Generation | B | FR-08, FR-09 |
+| FR-11 | Iterate | B | FR-10 |
+| FR-12 | Pipeline Integration | Team | Core: FR-01, FR-02, FR-04, FR-05, FR-06, FR-08, FR-09, FR-10; Target: FR-03, FR-07, FR-11 |
+| QA-01 | Scientific Credibility | A | FR-12 |
+| QA-02 | Uniqueness Testing | B | FR-12 |
+| QA-03 | Technical Testing | Team | FR-12 |
+
+
+### Proposed Repository Ownership
+
+| Workstream | Files and Responsibilities |
+|------------|----------------------------|
+| A | src/document_processor.py, src/knowledge_base.py, main.py, secondary knowledge base and scientific research integration. |
+| B | src/llm_integration.py, src/prompt_templates.py, src/content_pipeline.py, primary knowledge base and templates/. |
+| Shared | src/schemas.py if approved, tests/, config/vscode_agent.json, AGENTS.md, requirements.txt, README.md, PROJECT_REQUIREMENTS.md, .gitignore and .env.example. |
+
+Actual repository structure and named responsibilities
+must be agreed before parallel development.
+
+Pydantic may be used for shared data validation if
+approved by the team.
+
+
+### Definition of Done
+
+- [ ] Implementation is complete.
+- [ ] Functional acceptance criteria are met.
+- [ ] Relevant tests pass.
+- [ ] Peer review is complete.
+- [ ] No API credentials or confidential information are exposed.
+- [ ] Code is committed to GitHub.
+- [ ] Pull requests are reviewed before merging.
+- [ ] Relevant documentation is updated.
+- [ ] Corresponding Trello cards are updated.
+- [ ] Meaningful AI coding-agent prompts are documented.
+- [ ] Scope changes are recorded.
+
+
+### Review Cadence
+
+- Review the Trello board at the beginning of each
+  development session.
+- Review priorities at integration checkpoints.
+- Assign responsibilities and identify blockers.
+- Maintain the agreed WIP limit.
+- Link Trello cards to functional requirement IDs.
+- Review dependencies before starting new tasks.
+- Record approved changes to project scope.
+
+All team members will work on one shared Trello board.
+
+
+### Delivery Sequence
+
+#### Phase 1: Foundation
+
+- Approve project scope and predefined myths.
+- Confirm target audience and Instagram post requirements.
+- Create Trello cards.
+- Capture the initial planning screenshot.
+- Test scientific research and Europe PMC feasibility.
+- Establish the technical foundation.
+- Approve shared data contracts and interfaces.
+
+#### Phase 2: Core Development
+
+- Create both knowledge bases.
+- Implement Markdown document processing.
+- Integrate OpenAI API.
+- Create reusable prompt templates.
+- Generate the initial content brief and Instagram post.
+- Implement scientific and technical validation.
+- Capture the midpoint Kanban screenshot.
+
+#### Phase 3: Target MVP Extension
+
+- Implement live Europe PMC research retrieval.
+- Implement Monitor.
+- Implement Iterate.
+- Integrate all five simplified pipeline stages.
+- Expand to additional predefined myths if feasible.
+
+#### Phase 4: Evaluation and Submission
+
+- Complete scientific credibility review.
+- Complete uniqueness evaluation.
+- Run unit and integration tests.
+- Finalise documentation.
+- Prepare the working demonstration.
+- Capture the final Kanban screenshot.
+- Prepare the final presentation.
+
+
+### Final Deliverables
+
+- [ ] Organised GitHub repository.
+- [ ] README.md with setup and execution instructions.
+- [ ] PROJECT_REQUIREMENTS.md.
+- [ ] AGENTS.md.
+- [ ] requirements.txt.
+- [ ] Documented VS Code AI coding-agent configuration.
+- [ ] Primary Knowledge Base.
+- [ ] Secondary Knowledge Base.
+- [ ] Three reusable prompt templates.
+- [ ] Functional Python application.
+- [ ] Unit and integration tests.
+- [ ] Meaningful GitHub commits.
+- [ ] Generic versus customised content comparison.
+- [ ] Working application demonstration.
+- [ ] Final presentation.
+- [ ] Initial, midpoint and final Kanban screenshots.
+
+
+## 6. AI Coding-Agent Rules
+
+### AI Coding Agents
+
+- ChatGPT for project planning, prompt engineering
+  and coding assistance.
+- Codex in VS Code is planned for implementation
+  and development assistance.
+
+Actual tools used must be documented throughout
+the development process.
+
+
+### What the Agent Is Allowed to Do
+
+- Suggest application architecture.
+- Propose technical improvements.
+- Generate Python code drafts.
+- Implement assigned work packages.
+- Assist with debugging.
+- Create reusable prompt templates.
+- Suggest unit and integration tests.
+- Explain technical concepts.
+- Improve project documentation.
+- Suggest failure scenarios and edge cases.
+- Explain implementation trade-offs.
+
+
+### What the Agent Is Not Allowed to Do
+
+- Access or expose API credentials.
+- Process confidential patient information.
+- Fabricate scientific research or professional credentials.
+- Change project scope without team approval.
+- Change shared data contracts without approval.
+- Automatically publish Instagram content.
+- Merge unreviewed code into the main branch.
+- Claim that untested functionality is working.
+- Introduce unnecessary dependencies without approval.
+
+
+### Human Review of AI-Generated Code
+
+- Team members review and understand generated code.
+- Shared interfaces and data contracts are approved
+  before implementation.
+- Component inputs and outputs are explained using
+  concrete examples.
+- Dependencies and security are reviewed.
+- Relevant failure scenarios are tested.
+- External APIs are mocked in unit tests.
+- Actual Europe PMC responses are inspected before
+  finalising shared schemas.
+- All relevant tests are executed before merging.
+- Scientific references are manually verified.
+- Final implementation decisions remain with the team.
+
+Before merging, run:
+
+    python -m pytest -v
+
+Detailed AI coding-agent implementation instructions
+will be maintained in AGENTS.md.
+
+
+### Protection of Secrets and Private Data
+
+- Store API credentials in environment variables.
+- Exclude .env from version control.
+- Never commit actual API credentials to GitHub.
+- Never include confidential information in AI prompts.
+- Never expose API credentials in application logs.
+- Use public or appropriately authorised research sources.
+
+
+## 7. Prompt Tracking Log
+
+Meaningful AI coding-agent interactions must be documented,
+including architecture, implementation, debugging,
+testing and refactoring prompts.
+
+Minor autocomplete suggestions do not need to be recorded.
+
+Actual outcomes and human review decisions must be
+documented at card completion.
+
+### Coding-Agent Prompt Log
+
+| Date | Member | Tool / Agent | Card ID | Prompt Goal | Prompt Summary | Outcome | Output Used? | Human Review Notes | Related Commit / PR |
+|------|--------|--------------|---------|-------------|----------------|---------|--------------|--------------------|---------------------|
+| 2026-12-02 | TODO | ChatGPT | PM-01 | MVP Planning | Define initial project scope and MVP requirements. | Planning draft | TODO | Pending | TODO |
+| 2026-12-02 | TODO | ChatGPT | FR-01, FR-04 | Knowledge Base Design | Identify primary and secondary knowledge base requirements. | Planning draft | TODO | Pending | TODO |
+| 2026-12-02 | TODO | ChatGPT | FR-02 | API Research | Identify suitable scientific research APIs. | Planning draft | TODO | Pending | TODO |
+| 2026-12-03 | TODO | ChatGPT | PM-01 | Requirements Customisation | Consolidate both planning documents into PROJECT_REQUIREMENTS.md. | Requirements draft | TODO | Pending | TODO |
+
+Additional implementation prompts will be recorded
+throughout development.
+
+The planning history does not replace actual
+coding-agent implementation evidence.
+
+
+### Application Prompt Tracking
+
+| ID | Template / Purpose | Owner | Version | Last Reviewed | Notes |
+|----|--------------------|-------|---------|---------------|-------|
+| P-001 | templates/content_brief.md | TODO | 0.1 | TODO | Myth analysis, scientific evidence assessment and structured content brief. |
+| P-002 | templates/caption_generation.md | TODO | 0.1 | TODO | Evidence-based and brand-aligned Instagram post generation. |
+| P-003 | templates/quality_review.md | TODO | 0.1 | TODO | Review scientific accuracy, source references, age applicability, tone and editorial quality. |
+
+Prompt templates must:
+
+- Include relevant context from both knowledge bases.
+- Distinguish source material from instructions.
+- Follow approved brand guidelines.
+- Apply all six editorial principles.
+- Support the four Hivemind strategies.
+- Avoid unsupported scientific claims.
+- Preserve scientific source references.
+- Be tested and refined throughout development.
+- Be version-controlled through GitHub.
+
+AI-generated quality reviews are advisory and do not
+replace human verification.
+
+
+### Change Log
+
+| Date | Card / Requirement | Original Scope | Change | Reason | Approved By |
+|------|--------------------|----------------|--------|--------|-------------|
+| 2026-12-03 | PM-01 | Separate planning documents | Consolidated both documents into one requirements baseline. | Avoid duplicate scope and conflicting requirement IDs. | Pending |
+| 2026-12-03 | PM-01, FR-02 | Combined planning document proposed ages 2–6, subject to team approval | Confirmed parents and caregivers of children aged 3–12 as the target audience. | User confirmed the target age range for the project requirements. | User |
+| 2026-12-03 | FR-10 | Educational articles or Instagram captions | Confirmed one English Instagram post as the single content format; the MVP output is a text draft, with image and carousel generation out of scope. | User confirmed the content format. | User |
+| 2026-12-03 | FR-02 | Parenting topics requiring selection | Retained three predefined parenting myths from the combined document. | Simplify research and content evaluation. | Pending |
+| 2026-12-03 | FR-03, FR-07, FR-12 | Different API and pipeline priorities | Initial prototype first, followed by Europe PMC and the five-stage pipeline as intended MVP extensions. | Reduce implementation risk while retaining target functionality. | Pending |
+
+
+### Team Approval Checklist
+
+- [x] Confirm target audience aged 3–12.
+- [ ] Confirm the three predefined parenting myths.
+- [ ] Select the first myth based on research feasibility.
+- [ ] Confirm fictional psychology practice identity.
+- [ ] Approve brand guidelines and parenting philosophy.
+- [ ] Approve the reference Instagram caption.
+- [x] Confirm one English Instagram post as the sole content format.
+- [ ] Confirm Instagram post length and output requirements.
+- [ ] Confirm Europe PMC feasibility and contingency.
+- [ ] Confirm mandatory final MVP stages.
+- [ ] Confirm evaluation criteria and scoring threshold.
+- [ ] Assign named work-package owners.
+- [x] Add the Trello board link to this document.
+- [ ] Confirm the team WIP limit.
+- [ ] Approve shared data contracts and interfaces.
+- [ ] Agree model settings and technical standards.
+
+
+### Project Status
+
+This document represents the consolidated project
+requirements and proposed implementation baseline.
+
+Team approval, live API verification, implementation,
+testing and final acceptance remain pending.
