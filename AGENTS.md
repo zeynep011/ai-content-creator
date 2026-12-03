@@ -114,6 +114,17 @@ Keep reusable prompts in the templates/ folder.
 - Follow the existing shared Definition of Done.
 - Obtain peer review before marking a task as Done.
 
+### 13. Acceptance Criteria Workflow
+
+- Read `PROJECT_REQUIREMENTS.md` before starting a card.
+- Identify dependencies and propose concise, measurable and testable acceptance criteria.
+- Obtain human approval before implementation.
+- Record approved criteria in `PROJECT_REQUIREMENTS.md` as the single source of truth.
+- Synchronise the corresponding Trello Acceptance Criteria checklist when Trello access is available.
+- Replace outdated criteria, avoid duplicates and preserve unrelated checklists.
+- If Trello access is unavailable, report the criteria for manual synchronisation.
+- Never mark acceptance criteria as complete without verification.
+
 # Shared Definition of Done
 
 Both team members use this root-level `AGENTS.md` as the shared Definition of Done.
@@ -134,4 +145,4 @@ After completing a task, provide the reviewer with a short implementation summar
 - Codex must never approve its own work.
 
 This shared file is the only Definition of Done and review workflow document needed for the MVP.
-No additional review documents, checklists, or automation are required.
+No additional review documents or checklists are required.
