@@ -356,7 +356,7 @@ Named responsibilities must be agreed by the team.
 | ID | Requirement | Acceptance Criteria | Trello Card |
 |----|-------------|---------------------|-------------|
 | FR-01 | Primary Knowledge Base - Core | Brand guidelines, product specifications and at least one approved reference caption are available. All six editorial principles and required brand fields are included. | TODO |
-| FR-02 | Research Feasibility - Core | Relevant scientific evidence is identified for at least one predefined myth. Evidence relevance, age applicability and Europe PMC response are tested. | TODO |
+| FR-02 | Research Feasibility - Core | 1) Europe PMC API successfully returns a parseable response. 2) At least one predefined myth has relevant scientific evidence. 3) Source metadata, findings, limitations and applicability to children aged 3-12 are documented. 4) Evidence assessment and feasibility decision are documented, including any evidence gaps. 5) Prompt tracking and peer review follow the shared Definition of Done. | TODO |
 | FR-03 | Research API Wrapper - Target | Europe PMC retrieves abstracts and citation metadata. Missing fields, timeouts and API errors are handled. Mocked failure tests pass. | TODO |
 | FR-04 | Secondary Knowledge Base - Core | Scientific evidence is saved in research.md with source metadata preserved. Research refreshes do not overwrite predefined myth configurations. | TODO |
 | FR-05 | Document Processor - Core | Markdown documents from both knowledge bases are successfully loaded and parsed. Missing, empty or unreadable files produce clear errors. | TODO |
@@ -429,6 +429,82 @@ not automatically posting it on Instagram.
 - Recheck scientific claims and references.
 - Recheck brand alignment.
 - Preserve relevant research limitations.
+
+
+### FR-02 M-001 Research Feasibility Record
+
+**Search configuration:** M-001 was narrowed to person, ability, intelligence,
+trait, process and effort praise, combined with motivation, persistence and
+child-development terms using Boolean operators. The feasibility script requests
+Europe PMC JSON with full metadata and uses the service's default relevance
+ranking. The script is limited to M-001 for this card.
+
+**Candidate evidence for human verification:**
+
+- Mueller, C. M., and Dweck, C. S. (1998), *Praise for intelligence can undermine
+  children's motivation and performance*. Journal of Personality and Social
+  Psychology, 75(1), 33-52. PMID 9686450; DOI 10.1037/0022-3514.75.1.33.
+  The abstract reports six studies in which fifth graders praised for
+  intelligence, compared with effort praise, showed more performance-goal focus
+  and less persistence, enjoyment and performance after failure. This is
+  experimental evidence about a specific school-age group and task context; it
+  does not establish that all intelligence praise is harmful for all children.
+
+- Pomerantz, E. M., and Kempner, S. G. (2013), *Mothers' daily person and process
+  praise: implications for children's theory of intelligence and motivation*.
+  Developmental Psychology, 49(11), 2040-2046. PMID 23398552; DOI
+  10.1037/a0031840. The abstract reports a two-wave study of 120 children with
+  a mean age of 10.23 years; more reported person praise predicted a more fixed
+  theory of intelligence and challenge avoidance, while process praise was not
+  predictive in that analysis. This is longitudinal predictive evidence, not a
+  randomized causal test, and its mean age does not cover the full 3-12 range.
+
+- Gunderson, E. A., Sorhagen, N. S., Gripshover, S. J., Dweck, C. S.,
+  Goldin-Meadow, S., and Levine, S. C. (2017), *Parent praise to toddlers predicts
+  fourth grade academic achievement via children's incremental mindsets*.
+  Developmental Psychology, 54(3), 397-409. PMCID PMC5826820; PMID 29172567;
+  DOI 10.1037/dev0000444. The abstract reports a naturalistic longitudinal
+  study in which process praise observed at ages 1-3 was associated with later
+  incremental motivational frameworks and fourth-grade achievement. The study
+  does not directly test whether intelligence praise causes motivation, uses a
+  small complete-case sample, and includes possible unmeasured confounding.
+
+**Provisional assessment:** Relevant evidence exists for M-001, but the evidence
+is context-dependent across praise type, age, setting and study design. The
+appropriate provisional assessment is **partially supported with evidence gaps**;
+the broad claim that praising children for being smart makes them more motivated
+to learn is not supported as a universal conclusion.
+
+**Approved FR-02 acceptance-criteria review:**
+
+1. **Europe PMC parseable response — Provisionally met.** The user-confirmed
+   refined local run returned HTTP 200 and parseable JSON for M-001. The exact
+   local response is not stored in this repository.
+2. **Relevant evidence — Provisionally met.** The documented candidate records
+   address person/intelligence praise, process praise, motivation, persistence
+   and related developmental outcomes. Direct matching of each record to the
+   local API response remains a human-review step.
+3. **Metadata, findings, limitations and applicability — Partially met.** The
+   record documents citation metadata, abstract-level findings, study limits and
+   age-12 applicability considerations. Source-by-source verification against
+   the retrieved response and coverage of the full 3-12 range remain pending.
+4. **Evidence assessment and feasibility decision — Met provisionally.** The
+   assessment is “partially supported with evidence gaps”; the decision is that
+   continued human-reviewed curation is feasible, but a publishable draft and
+   universal claim are not yet justified.
+5. **Prompt tracking and peer review — Prompt tracking updated; peer review
+   pending.** The work remains subject to review by the other team member under
+   the shared Definition of Done.
+
+**Feasibility decision:** M-001 is feasible for continued human-reviewed
+research curation. It is not yet sufficient for a publishable content draft or
+for generalising findings across all children aged 3-12. The user-confirmed local
+API run resolves the earlier connectivity/test-result gap; direct response
+matching and peer review are still required before FR-02 is approved.
+
+**Remaining evidence gaps:** direct source-record matching against the local
+response, study-specific age applicability across preschool and school-age
+children, and human verification of findings, limitations and evidence type.
 
 
 ### Evidence Assessment
@@ -852,6 +928,8 @@ documented at card completion.
 | 2026-12-02 | TODO | ChatGPT | FR-01, FR-04 | Knowledge Base Design | Identify primary and secondary knowledge base requirements. | Planning draft | TODO | Pending | TODO |
 | 2026-12-02 | TODO | ChatGPT | FR-02 | API Research | Identify suitable scientific research APIs. | Planning draft | TODO | Pending | TODO |
 | 2026-12-03 | TODO | ChatGPT | PM-01 | Requirements Customisation | Consolidate both planning documents into PROJECT_REQUIREMENTS.md. | Requirements draft | TODO | Pending | TODO |
+| 2026-12-03 | Momina | Codex | FR-02 | Research Feasibility | Implement a bounded live Europe PMC feasibility check for the three predefined myths without adding schemas, fixtures, mocks, or a reusable API wrapper. | Script implemented; live execution blocked by local network policy | Pending | Pending | Not committed |
+| 2026-12-03 | Momina | Codex | FR-02 | M-001 Evidence Feasibility | Narrow the live query to person/ability/process/effort praise and child-development terminology; return abstracts and citation metadata for manual assessment. | Query refined; user-confirmed local API run returned HTTP 200 and parseable JSON; candidate evidence and limitations documented | Pending | Pending | Not committed |
 
 Additional implementation prompts will be recorded
 throughout development.
@@ -893,6 +971,7 @@ replace human verification.
 | 2026-12-03 | FR-10 | Educational articles or Instagram captions | Confirmed one English Instagram post as the single content format; the MVP output is a text draft, with image and carousel generation out of scope. | User confirmed the content format. | User |
 | 2026-12-03 | FR-02 | Parenting topics requiring selection | Retained three predefined parenting myths from the combined document. | Simplify research and content evaluation. | Pending |
 | 2026-12-03 | FR-03, FR-07, FR-12 | Different API and pipeline priorities | Initial prototype first, followed by Europe PMC and the five-stage pipeline as intended MVP extensions. | Reduce implementation risk while retaining target functionality. | Pending |
+| 2026-12-03 | FR-02 | Original broad feasibility wording | Consolidated acceptance criteria into five measurable outcomes covering API parsing, evidence availability, metadata and applicability, documented decision, and Definition of Done evidence. | Keep the one-week MVP scope minimal and independent of TECH-02 and TECH-03. | User |
 
 
 ### Team Approval Checklist
