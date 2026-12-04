@@ -1,0 +1,22 @@
+{
+  "myths": [
+    {
+      "id": "M-001",
+      "category": "Praise and Motivation",
+      "statement": "Praising children for being smart makes them more motivated to learn.",
+      "search_keywords": ["intelligence praise", "effort praise", "child motivation"]
+    },
+    {
+      "id": "M-002",
+      "category": "Discipline and Behaviour",
+      "statement": "Spanking reduces children's behavioural problems.",
+      "search_keywords": ["spanking", "child behavioural outcomes", "corporal punishment"]
+    },
+    {
+      "id": "M-003",
+      "category": "Emotional Development",
+      "statement": "Helping children understand their emotions makes behavioural problems worse.",
+      "search_keywords": ["emotion socialization", "parenting interventions", "child behavioural adjustment"]
+    }
+  ]
+}
