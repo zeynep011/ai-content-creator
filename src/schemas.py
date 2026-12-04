@@ -42,7 +42,7 @@ class ResearchRecord(ContractModel):
     findings: str = Field(min_length=1)
     limitations: str | None = None
     evidence_type: str | None = None
-    relevant_age_group: str | None = None
+    relevant_age_group: str = Field(min_length=1)
     retrieval_date: date | None = None
 
     @model_validator(mode="after")
@@ -71,7 +71,7 @@ class EvidenceAssessment(ContractModel):
     summary: str = Field(min_length=1)
     source_ids: list[str] = Field(default_factory=list)
     limitations: list[str] = Field(default_factory=list)
-    applicable_age_group: str | None = None
+    applicable_age_group: str = Field(min_length=1)
     evidence_sufficient: bool
 
 

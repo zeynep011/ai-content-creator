@@ -13,9 +13,11 @@ The Pydantic v2 models are implemented in `src/schemas.py`:
 - `ContentBrief`
 - `InstagramPostDraft`
 
-`ResearchRecord` allows missing optional metadata but requires at least one of
-`doi`, `pmid`, or `source_url` for scientific traceability. `stable_source_id`
-is the canonical citation identifier passed into briefs and post drafts.
+`ResearchRecord` allows missing optional metadata but requires a relevant age
+group and at least one of `doi`, `pmid`, or `source_url` for scientific
+traceability. `stable_source_id` is the canonical citation identifier passed
+into briefs and post drafts. `EvidenceAssessment` also requires the applicable
+age group used by the assessment.
 
 Generated posts use the structural status `draft`. Caption length, disclaimer,
 hashtag count, scientific accuracy, and brand alignment are validated outside
@@ -35,5 +37,6 @@ dictionaries. Europe PMC handling and Markdown parsing are outside this scope.
 
 ## Testing
 
-`tests/test_schemas.py` covers valid models, optional metadata, traceability,
-unexpected fields, draft status, and JSON round-tripping.
+`tests/test_schemas.py` covers valid models, required age applicability,
+optional metadata, traceability, identifier and status validation, required
+fields, unexpected fields, draft status, and JSON round-tripping.

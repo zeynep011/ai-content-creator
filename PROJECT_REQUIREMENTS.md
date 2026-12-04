@@ -853,7 +853,8 @@ documented at card completion.
 | 2026-12-02 | TODO | ChatGPT | FR-02 | API Research | Identify suitable scientific research APIs. | Planning draft | TODO | Pending | TODO |
 | 2026-12-03 | TODO | ChatGPT | PM-01 | Requirements Customisation | Consolidate both planning documents into PROJECT_REQUIREMENTS.md. | Requirements draft | TODO | Pending | TODO |
 | 2026-12-04 | Yasaman | Codex | FR-04 | Curated Evidence Store | Add curated research with source metadata, separate predefined myths from research, and verify metadata/configuration separation. | Research records, myth configuration and focused tests | Yes | Pending peer review; live API retrieval remains under FR-03. | TODO |
-| 2026-12-04 | TODO | Codex | TECH-03 | Data Contracts | Implement Pydantic v2 schemas, shared typed interfaces, sample fixtures and structural validation tests. | Four contract models, typed protocols, fixtures and 15 passing tests | Yes | Pending peer review; content-specific validation remains under FR-10. | TODO |
+| 2026-12-04 | TODO | Codex | TECH-03 | Data Contracts | Implement Pydantic v2 schemas, shared typed interfaces, sample fixtures and structural validation tests. | Four contract models, typed protocols, fixtures and 22 passing tests; required age applicability and missing validation cases added after peer feedback. | Yes | Pending peer review; content-specific validation remains under FR-10. | TODO |
+| 2026-12-04 | TODO | Codex | TECH-03 | Peer Feedback Follow-up | Make research and assessment age applicability required, add missing contract validation tests, update TECH-03 documentation, and verify the full suite. | Required age fields and regression tests implemented; 22 tests pass. | Yes | Colleague feedback addressed; peer approval still pending. | TODO |
 
 Additional implementation prompts will be recorded
 throughout development.

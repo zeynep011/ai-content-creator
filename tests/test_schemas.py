@@ -66,6 +66,11 @@ def test_research_record_rejects_unexpected_fields() -> None:
         ResearchRecord(**research_record(unexpected_field="not allowed"))
 
 
+def test_research_record_requires_relevant_age_group() -> None:
+    with pytest.raises(ValidationError):
+        ResearchRecord(**research_record(relevant_age_group=None))
+
+
 def test_myth_definition_validates_identifier() -> None:
     myth = MythDefinition(
         id="M-001",
@@ -75,6 +80,26 @@ def test_myth_definition_validates_identifier() -> None:
     )
 
     assert myth.id == "M-001"
+
+
+def test_myth_definition_rejects_invalid_identifier() -> None:
+    with pytest.raises(ValidationError):
+        MythDefinition(
+            id="MYTH-001",
+            category="Praise and Motivation",
+            statement="Praising children for being smart makes them more motivated.",
+            search_keywords=["intelligence praise"],
+        )
+
+
+def test_evidence_assessment_rejects_invalid_status() -> None:
+    with pytest.raises(ValidationError):
+        EvidenceAssessment(**evidence_assessment(category="uncertain"))
+
+
+def test_evidence_assessment_requires_applicable_age_group() -> None:
+    with pytest.raises(ValidationError):
+        EvidenceAssessment(**evidence_assessment(applicable_age_group=None))
 
 
 def test_content_brief_accepts_structured_evidence() -> None:
@@ -94,6 +119,34 @@ def test_content_brief_accepts_structured_evidence() -> None:
     assert brief.evidence_assessment.evidence_sufficient is True
 
 
+def test_content_brief_rejects_invalid_myth_identifier() -> None:
+    with pytest.raises(ValidationError):
+        ContentBrief(
+            myth_id="M-99",
+            myth_statement="A parenting myth.",
+            target_audience="Parents and caregivers of children aged 3-12",
+            applicable_age_group="Approximately ages 10-11",
+            evidence_assessment=EvidenceAssessment(**evidence_assessment()),
+            scientific_findings=["A finding."],
+            suggested_content_angle="A careful content angle.",
+            practice_perspective="A non-judgmental perspective.",
+        )
+
+
+def test_required_text_fields_reject_empty_values() -> None:
+    with pytest.raises(ValidationError):
+        ContentBrief(
+            myth_id="M-001",
+            myth_statement="",
+            target_audience="Parents and caregivers of children aged 3-12",
+            applicable_age_group="Approximately ages 10-11",
+            evidence_assessment=EvidenceAssessment(**evidence_assessment()),
+            scientific_findings=["A finding."],
+            suggested_content_angle="A careful content angle.",
+            practice_perspective="A non-judgmental perspective.",
+        )
+
+
 def test_instagram_post_defaults_to_draft() -> None:
     post = InstagramPostDraft(
         headline="Does calling a child smart boost motivation?",
@@ -103,6 +156,11 @@ def test_instagram_post_defaults_to_draft() -> None:
     )
 
     assert post.status == "draft"
+
+
+def test_instagram_post_requires_headline_and_caption() -> None:
+    with pytest.raises(ValidationError):
+        InstagramPostDraft(headline="", caption="Caption")
 
 
 def test_instagram_post_rejects_non_draft_status() -> None:
