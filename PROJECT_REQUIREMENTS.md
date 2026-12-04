@@ -477,9 +477,10 @@ to learn is not supported as a universal conclusion.
 
 **Approved FR-02 acceptance-criteria review:**
 
-1. **Europe PMC parseable response — Provisionally met.** The user-confirmed
-   refined local run returned HTTP 200 and parseable JSON for M-001. The exact
-   local response is not stored in this repository.
+1. **Europe PMC parseable response — Met.** The verified local run used Europe
+   PMC API version 6.9 and returned parseable JSON with `hitCount: 1`, PMID
+   `9686450`, source `MED`, authors Mueller CM and Dweck CS, and publication
+   year 1998.
 2. **Relevant evidence — Provisionally met.** The documented candidate records
    address person/intelligence praise, process praise, motivation, persistence
    and related developmental outcomes. Direct matching of each record to the
@@ -930,6 +931,7 @@ documented at card completion.
 | 2026-12-03 | TODO | ChatGPT | PM-01 | Requirements Customisation | Consolidate both planning documents into PROJECT_REQUIREMENTS.md. | Requirements draft | TODO | Pending | TODO |
 | 2026-12-03 | Momina | Codex | FR-02 | Research Feasibility | Implement a bounded live Europe PMC feasibility check for the three predefined myths without adding schemas, fixtures, mocks, or a reusable API wrapper. | Script implemented; live execution blocked by local network policy | Pending | Pending | PR #4 |
 | 2026-12-03 | Momina | Codex | FR-02 | M-001 Evidence Feasibility | Narrow the live query to person/ability/process/effort praise and child-development terminology; return abstracts and citation metadata for manual assessment. | Query refined; user-confirmed local API run returned HTTP 200 and parseable JSON; candidate evidence and limitations documented | Pending | Pending | PR #4 |
+| 2026-12-04 | Momina | Codex | FR-02 | Verified Europe PMC Response | Record the successful local Europe PMC response without expanding into the FR-03 wrapper. | API version 6.9; hitCount 1; PMID 9686450; source MED; Mueller CM and Dweck CS; publication year 1998; JSON parsing successful | Yes | Peer review pending under the shared Definition of Done. | TODO |
 | 2026-12-04 | Yasaman | Codex | FR-04 | Curated Evidence Store | Add curated research with source metadata, separate predefined myths from research, and verify metadata/configuration separation. | Research records, myth configuration and focused tests | Yes | Pending peer review; live API retrieval remains under FR-03. | TODO |
 
 Additional implementation prompts will be recorded
@@ -973,6 +975,7 @@ replace human verification.
 | 2026-12-03 | FR-02 | Parenting topics requiring selection | Retained three predefined parenting myths from the combined document. | Simplify research and content evaluation. | Pending |
 | 2026-12-03 | FR-03, FR-07, FR-12 | Different API and pipeline priorities | Initial prototype first, followed by Europe PMC and the five-stage pipeline as intended MVP extensions. | Reduce implementation risk while retaining target functionality. | Pending |
 | 2026-12-03 | FR-02 | Original broad feasibility wording | Consolidated acceptance criteria into five measurable outcomes covering API parsing, evidence availability, metadata and applicability, documented decision, and Definition of Done evidence. | Keep the one-week MVP scope minimal and independent of TECH-02 and TECH-03. | User |
+| 2026-12-04 | FR-02 | User-confirmed live Europe PMC response was recorded only as provisional evidence. | Recorded the verified API version 6.9 response: `hitCount: 1`, PMID 9686450, source MED, authors Mueller CM and Dweck CS, publication year 1998, and successful JSON parsing. | Complete the Europe PMC response portion of the existing FR-02 acceptance criteria without implementing the FR-03 wrapper. | Pending peer review |
 
 
 ### Team Approval Checklist

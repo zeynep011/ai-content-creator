@@ -103,4 +103,14 @@ Keep required empty folders represented by a tracked `.gitkeep` file so they app
 
 ## Current status
 
-The repository contains the initial project scaffold and curated FR-04 research records for myth M-001. Europe PMC live retrieval remains a Target feature under FR-03; an end-to-end content generation command is not available yet. See [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) for the planned functionality and acceptance criteria.
+The repository contains the initial project scaffold and curated FR-04 research records for myth M-001. FR-02 feasibility evidence confirms that the M-001 records are relevant, traceable and limited to the documented age coverage of approximately 10–11 years within the 3–12 target audience. The records do not support generalisation to ages 3–9 or 12.
+
+The FR-02 Europe PMC smoke test used PMID 9686450 with `EXT_ID:9686450 AND SRC:MED`, `format=json` and `pageSize=1`. The verified local response used API version 6.9, returned `hitCount: 1`, identified PMID `9686450` from source `MED`, listed authors Mueller CM and Dweck CS, and reported publication year 1998. JSON parsing succeeded. This is an FR-02 feasibility smoke test only; the production Europe PMC wrapper remains a Target feature under FR-03. An end-to-end content generation command is not available yet. See [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) for the planned functionality and acceptance criteria.
+
+### FR-02 feasibility assessment
+
+- **Myth assessed:** M-001, “Praising children for being smart makes them more motivated to learn.”
+- **Evidence assessment:** The curated records are relevant to intelligence/person praise and motivation, and preserve source metadata, findings, limitations and evidence type. The records support cautious discussion of older primary-school children, not a general claim for every child aged 3–12.
+- **Age applicability:** The directly documented comparison is approximately ages 10–11. The evidence notes explicitly prohibit generalising to ages 3–9 or 12 without additional evidence.
+- **Feasibility decision:** M-001 is feasible for a bounded, evidence-aware prototype discussion using the curated records; it is not feasible to claim coverage of the full 3–12 audience from these records alone.
+- **Evidence gaps:** The live Europe PMC response is verified, but source-by-source scientific review and evidence coverage across preschool and older children remain limited. The repository still has no production research API wrapper, missing-field handling, timeout handling or refresh workflow; those remain FR-03/FR-07 scope.
