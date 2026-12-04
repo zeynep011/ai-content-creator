@@ -460,7 +460,7 @@ ranking. The script is limited to M-001 for this card.
   randomized causal test, and its mean age does not cover the full 3-12 range.
 
 - Gunderson, E. A., Sorhagen, N. S., Gripshover, S. J., Dweck, C. S.,
-  Goldin-Meadow, S., and Levine, S. C. (2017), *Parent praise to toddlers predicts
+  Goldin-Meadow, S., and Levine, S. C. (2018; published online 2017), *Parent praise to toddlers predicts
   fourth grade academic achievement via children's incremental mindsets*.
   Developmental Psychology, 54(3), 397-409. PMCID PMC5826820; PMID 29172567;
   DOI 10.1037/dev0000444. The abstract reports a naturalistic longitudinal
@@ -928,8 +928,8 @@ documented at card completion.
 | 2026-12-02 | TODO | ChatGPT | FR-01, FR-04 | Knowledge Base Design | Identify primary and secondary knowledge base requirements. | Planning draft | TODO | Pending | TODO |
 | 2026-12-02 | TODO | ChatGPT | FR-02 | API Research | Identify suitable scientific research APIs. | Planning draft | TODO | Pending | TODO |
 | 2026-12-03 | TODO | ChatGPT | PM-01 | Requirements Customisation | Consolidate both planning documents into PROJECT_REQUIREMENTS.md. | Requirements draft | TODO | Pending | TODO |
-| 2026-12-03 | Momina | Codex | FR-02 | Research Feasibility | Implement a bounded live Europe PMC feasibility check for the three predefined myths without adding schemas, fixtures, mocks, or a reusable API wrapper. | Script implemented; live execution blocked by local network policy | Pending | Pending | Not committed |
-| 2026-12-03 | Momina | Codex | FR-02 | M-001 Evidence Feasibility | Narrow the live query to person/ability/process/effort praise and child-development terminology; return abstracts and citation metadata for manual assessment. | Query refined; user-confirmed local API run returned HTTP 200 and parseable JSON; candidate evidence and limitations documented | Pending | Pending | Not committed |
+| 2026-12-03 | Momina | Codex | FR-02 | Research Feasibility | Implement a bounded live Europe PMC feasibility check for the three predefined myths without adding schemas, fixtures, mocks, or a reusable API wrapper. | Script implemented; live execution blocked by local network policy | Pending | Pending | PR #4 |
+| 2026-12-03 | Momina | Codex | FR-02 | M-001 Evidence Feasibility | Narrow the live query to person/ability/process/effort praise and child-development terminology; return abstracts and citation metadata for manual assessment. | Query refined; user-confirmed local API run returned HTTP 200 and parseable JSON; candidate evidence and limitations documented | Pending | Pending | PR #4 |
 
 Additional implementation prompts will be recorded
 throughout development.
