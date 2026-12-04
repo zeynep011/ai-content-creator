@@ -1,18 +1,18 @@
-# Reference caption 01 - Style example
+# Reference caption 01 - Hypothetical style example
 
-Status: User-approved style reference for a fictional practice; not a published post, a performance example or scientific evidence. Research placeholders are intentional and must never appear in generated publishable drafts. Verify any description of a study, findings and limitations against the secondary knowledge base; do not copy unverified research claims from this example. Use as a style guide, not a fixed template.
+Status: Illustrative writing-style reference for a fictional practice. This caption demonstrates storytelling, brand voice and editorial structure only. It is not a source of scientific evidence and does not describe a real study or report an actual research result. The research findings and limitations below are placeholders and must be replaced with verified information from the secondary knowledge base before publication.
 
 ## Reference caption
 
 **Praising your child for being smart builds confidence. Or does it?**
 
-Imagine two children who have just completed the same puzzle. One is told how smart they are. The other is praised for how they approached the puzzle.
+Imagine two children who have just completed the same puzzle. In this hypothetical scenario, one is told how smart they are. The other is praised for how they approached the puzzle.
 
-Researchers wanted to know what would happen when both children were given a more difficult task.
+Now imagine both children being offered a more difficult task.
 
-The results? [Specific research finding].
+What might happen next? [Placeholder for a verified scientific finding].
 
-Now, this doesn't mean calling your child smart is harmful. [Important research limitation].
+[Placeholder for a verified research limitation].
 
 But it raises an interesting question: are we helping children feel confident in their abilities, or making them afraid of proving us wrong?
 
