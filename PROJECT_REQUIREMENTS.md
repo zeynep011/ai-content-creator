@@ -629,7 +629,7 @@ but human reviewers make the final decision.
 | PM-02 | Documentation and Submission | Team | README, requirements, logs, Kanban evidence, demo and presentation are maintained. | Ongoing |
 | TECH-01 | Development Setup | A then Team | GitHub, local repositories, Python environment, API credentials and VS Code agent configuration are documented and functional. | None |
 | TECH-02 | Technical Standards | A | AGENTS.md, coding conventions, repository structure, API wrappers and testing framework are established. | TECH-01 |
-| TECH-03 | Data Contracts | A with B | Research, brief and Instagram post schemas, shared interfaces and sample fixtures are approved and tested. | TECH-02, FR-02 |
+| TECH-03 | Data Contracts | A with B | Pydantic v2 models exist for research records, evidence assessments, content briefs and Instagram post drafts; valid fixtures instantiate successfully; invalid identifiers, evidence statuses, missing required fields and untraceable research records are rejected; optional research metadata is accepted; research records require at least one DOI, PMID or source URL; post status defaults to and only permits `draft`; models round-trip through JSON; shared interfaces return the agreed model types; automated TECH-03 tests pass; peer approval is recorded. | TECH-02, FR-02 |
 
 
 ### Functional Work Packages and Dependencies
@@ -853,6 +853,7 @@ documented at card completion.
 | 2026-12-02 | TODO | ChatGPT | FR-02 | API Research | Identify suitable scientific research APIs. | Planning draft | TODO | Pending | TODO |
 | 2026-12-03 | TODO | ChatGPT | PM-01 | Requirements Customisation | Consolidate both planning documents into PROJECT_REQUIREMENTS.md. | Requirements draft | TODO | Pending | TODO |
 | 2026-12-04 | Yasaman | Codex | FR-04 | Curated Evidence Store | Add curated research with source metadata, separate predefined myths from research, and verify metadata/configuration separation. | Research records, myth configuration and focused tests | Yes | Pending peer review; live API retrieval remains under FR-03. | TODO |
+| 2026-12-04 | TODO | Codex | TECH-03 | Data Contracts | Implement Pydantic v2 schemas, shared typed interfaces, sample fixtures and structural validation tests. | Four contract models, typed protocols, fixtures and 15 passing tests | Yes | Pending peer review; content-specific validation remains under FR-10. | TODO |
 
 Additional implementation prompts will be recorded
 throughout development.
