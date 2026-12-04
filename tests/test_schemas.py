@@ -177,3 +177,55 @@ def test_contracts_round_trip_through_json() -> None:
     restored = ResearchRecord.model_validate_json(original.model_dump_json())
 
     assert restored == original
+
+
+def test_myth_definition_round_trips_through_json() -> None:
+    original = MythDefinition(
+        id="M-001",
+        category="Praise and Motivation",
+        statement="Praising children for being smart makes them more motivated.",
+        search_keywords=["intelligence praise", "child motivation"],
+    )
+    restored = MythDefinition.model_validate_json(original.model_dump_json())
+
+    assert restored == original
+
+
+def test_evidence_assessment_round_trips_through_json() -> None:
+    original = EvidenceAssessment(**evidence_assessment())
+    restored = EvidenceAssessment.model_validate_json(original.model_dump_json())
+
+    assert restored == original
+
+
+def test_content_brief_round_trips_through_json() -> None:
+    original = ContentBrief(
+        myth_id="M-001",
+        myth_statement="Praising children for being smart makes them more motivated.",
+        target_audience="Parents and caregivers of children aged 3-12",
+        applicable_age_group="Approximately ages 10-11",
+        evidence_assessment=EvidenceAssessment(**evidence_assessment()),
+        scientific_findings=[
+            "Fixed-ability praise may affect responses to setbacks."
+        ],
+        research_limitations=["Evidence does not cover all ages 3-12."],
+        source_ids=["PMID:9686450"],
+        suggested_content_angle="Shift from labels to specific observations.",
+        practice_perspective="Use curious, non-judgmental language.",
+    )
+    restored = ContentBrief.model_validate_json(original.model_dump_json())
+
+    assert restored == original
+
+
+def test_instagram_post_round_trips_through_json() -> None:
+    original = InstagramPostDraft(
+        headline="Does calling a child smart boost motivation?",
+        caption="A draft caption for human review.",
+        hashtags=["#Parenting"],
+        source_ids=["PMID:9686450"],
+        generated_at=None,
+    )
+    restored = InstagramPostDraft.model_validate_json(original.model_dump_json())
+
+    assert restored == original
