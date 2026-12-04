@@ -14,8 +14,9 @@ The Pydantic v2 models are implemented in `src/schemas.py`:
 - `InstagramPostDraft`
 
 `ResearchRecord` allows missing optional metadata but requires a relevant age
-group and at least one of `doi`, `pmid`, or `source_url` for scientific
-traceability. `stable_source_id` is the canonical citation identifier passed
+group and at least one nonblank `doi`, `pmid`, or `source_url` for scientific
+traceability. Whitespace-only locators are treated as missing.
+`stable_source_id` is the canonical citation identifier passed
 into briefs and post drafts. `EvidenceAssessment` also requires the applicable
 age group used by the assessment.
 
@@ -38,5 +39,6 @@ dictionaries. Europe PMC handling and Markdown parsing are outside this scope.
 ## Testing
 
 `tests/test_schemas.py` covers valid models, required age applicability,
-optional metadata, traceability, identifier and status validation, required
-fields, unexpected fields, draft status, and JSON round-tripping.
+optional metadata, blank-locator rejection, identifier and status validation,
+missing required fields, unexpected fields, draft status, and JSON
+round-tripping.

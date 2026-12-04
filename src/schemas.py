@@ -7,9 +7,15 @@ application layers.
 
 from datetime import date, datetime
 from enum import StrEnum
-from typing import Literal
+from typing import Any, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import (
+    BaseModel,
+    ConfigDict,
+    Field,
+    field_validator,
+    model_validator,
+)
 
 
 class ContractModel(BaseModel):
@@ -44,6 +50,15 @@ class ResearchRecord(ContractModel):
     evidence_type: str | None = None
     relevant_age_group: str = Field(min_length=1)
     retrieval_date: date | None = None
+
+    @field_validator("doi", "pmid", "source_url", mode="before")
+    @classmethod
+    def normalize_source_locator(cls, value: Any) -> Any:
+        """Trim locator values and treat whitespace-only values as missing."""
+        if isinstance(value, str):
+            value = value.strip()
+            return value or None
+        return value
 
     @model_validator(mode="after")
     def require_traceable_source(self) -> "ResearchRecord":

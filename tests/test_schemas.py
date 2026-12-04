@@ -61,6 +61,17 @@ def test_research_record_requires_traceable_source() -> None:
         ResearchRecord(**research_record(doi=None))
 
 
+@pytest.mark.parametrize("locator_field", ["doi", "pmid", "source_url"])
+def test_research_record_rejects_whitespace_only_traceability_locator(
+    locator_field: str,
+) -> None:
+    record = research_record(doi=None, pmid=None, source_url=None)
+    record[locator_field] = " \t "
+
+    with pytest.raises(ValidationError, match="At least one of"):
+        ResearchRecord(**record)
+
+
 def test_research_record_rejects_unexpected_fields() -> None:
     with pytest.raises(ValidationError):
         ResearchRecord(**research_record(unexpected_field="not allowed"))
@@ -69,6 +80,14 @@ def test_research_record_rejects_unexpected_fields() -> None:
 def test_research_record_requires_relevant_age_group() -> None:
     with pytest.raises(ValidationError):
         ResearchRecord(**research_record(relevant_age_group=None))
+
+
+def test_research_record_rejects_missing_required_age_group() -> None:
+    record = research_record()
+    record.pop("relevant_age_group")
+
+    with pytest.raises(ValidationError, match="relevant_age_group"):
+        ResearchRecord(**record)
 
 
 def test_myth_definition_validates_identifier() -> None:
