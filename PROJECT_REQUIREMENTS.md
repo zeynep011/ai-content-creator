@@ -852,7 +852,6 @@ documented at card completion.
 | 2026-12-02 | TODO | ChatGPT | FR-01, FR-04 | Knowledge Base Design | Identify primary and secondary knowledge base requirements. | Planning draft | TODO | Pending | TODO |
 | 2026-12-02 | TODO | ChatGPT | FR-02 | API Research | Identify suitable scientific research APIs. | Planning draft | TODO | Pending | TODO |
 | 2026-12-03 | TODO | ChatGPT | PM-01 | Requirements Customisation | Consolidate both planning documents into PROJECT_REQUIREMENTS.md. | Requirements draft | TODO | Pending | TODO |
-| 2026-12-04 | Yasaman | Codex | FR-04 | Curated Evidence Store | Add curated research with source metadata, separate predefined myths from research, and verify metadata/configuration separation. | Research records, myth configuration and focused tests | Yes | Pending peer review; live API retrieval remains under FR-03. | TODO |
 
 Additional implementation prompts will be recorded
 throughout development.

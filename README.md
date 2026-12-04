@@ -72,8 +72,7 @@ ai-content-creator/
 |-- README.md
 |-- requirements.txt
 |-- config/
-|   |-- model_settings.json
-|   `-- predefined_myths.json
+|   `-- .gitkeep
 |-- knowledge_base/
 |   |-- primary/
 |   |   |-- brand_guidelines.md
@@ -82,8 +81,7 @@ ai-content-creator/
 |   |       `-- .gitkeep
 |   `-- secondary/
 |       |-- competitor_analysis.md
-|       |-- market_trends.md
-|       `-- research.md
+|       `-- market_trends.md
 |-- src/
 |   |-- content_pipeline.py
 |   |-- document_processor.py
@@ -91,10 +89,6 @@ ai-content-creator/
 |   |-- llm_integration.py
 |   |-- main.py
 |   `-- prompt_templates.py
-|-- tests/
-|   |-- pytest.ini
-|   |-- test_setup.py
-|   `-- test_secondary_knowledge_base.py
 `-- templates/
     `-- content_prompt.md
 ```
@@ -103,4 +97,4 @@ Keep required empty folders represented by a tracked `.gitkeep` file so they app
 
 ## Current status
 
-The repository contains the initial project scaffold and curated FR-04 research records for myth M-001. Europe PMC live retrieval remains a Target feature under FR-03; an end-to-end content generation command is not available yet. See [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) for the planned functionality and acceptance criteria.
+This repository currently contains the project scaffold and setup configuration. The Python modules still have implementation placeholders, so an end-to-end content generation command is not available yet. See [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) for the planned functionality and acceptance criteria.
