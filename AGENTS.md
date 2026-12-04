@@ -116,6 +116,10 @@ Keep reusable prompts in the templates/ folder.
 
 ### 13. Acceptance Criteria Workflow
 
+This workflow applies to future work and outstanding work already in progress.
+Previously approved work should not be reopened solely because of these
+procedural differences.
+
 - Read `PROJECT_REQUIREMENTS.md` before starting a card.
 - Identify dependencies and propose concise, measurable and testable acceptance criteria.
 - Obtain human approval before implementation.
@@ -145,4 +149,4 @@ After completing a task, provide the reviewer with a short implementation summar
 - Codex must never approve its own work.
 
 This shared file is the only Definition of Done and review workflow document needed for the MVP.
-No additional review documents or checklists are required.
+No additional review documents, checklists, or automation are required.
