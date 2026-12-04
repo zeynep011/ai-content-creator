@@ -213,7 +213,7 @@ child psychology practice.
 |------|------------------|
 | brand_guidelines.md | Brand identity, mission, values, target audience, tone of voice, editorial principles, business objectives, terminology and proposed visual identity. |
 | product_specs.md | Fictional psychological services, professional expertise, therapeutic philosophy, parenting methodology and professional boundaries. |
-| past_content/ | At least one team-approved reference Instagram caption demonstrating the desired writing style and content structure. |
+| past_content/ | At least one team-approved reference Instagram caption demonstrating the desired writing style and content structure. Factual research claims must have traceable sources; unsupported examples must be clearly labelled as hypothetical. |
 
 The primary knowledge base must distinguish illustrative
 examples from actual historical content.
@@ -355,7 +355,7 @@ Named responsibilities must be agreed by the team.
 
 | ID | Requirement | Acceptance Criteria | Trello Card |
 |----|-------------|---------------------|-------------|
-| FR-01 | Primary Knowledge Base - Core | Brand guidelines, product specifications and at least one approved reference caption are available. All six editorial principles and required brand fields are included. | TODO |
+| FR-01 | Primary Knowledge Base - Core | Brand guidelines, product specifications and at least one approved reference caption are available. Factual research claims in the caption have traceable sources or are clearly labelled as hypothetical. All six editorial principles and required brand fields are included. | TODO |
 | FR-02 | Research Feasibility - Core | Relevant scientific evidence is identified for at least one predefined myth. Evidence relevance, age applicability and Europe PMC response are tested. | TODO |
 | FR-03 | Research API Wrapper - Target | Europe PMC retrieves abstracts and citation metadata. Missing fields, timeouts and API errors are handled. Mocked failure tests pass. | TODO |
 | FR-04 | Secondary Knowledge Base - Core | Scientific evidence is saved in research.md with source metadata preserved. Research refreshes do not overwrite predefined myth configurations. | TODO |
@@ -893,6 +893,7 @@ replace human verification.
 | 2026-12-03 | FR-10 | Educational articles or Instagram captions | Confirmed one English Instagram post as the single content format; the MVP output is a text draft, with image and carousel generation out of scope. | User confirmed the content format. | User |
 | 2026-12-03 | FR-02 | Parenting topics requiring selection | Retained three predefined parenting myths from the combined document. | Simplify research and content evaluation. | Pending |
 | 2026-12-03 | FR-03, FR-07, FR-12 | Different API and pipeline priorities | Initial prototype first, followed by Europe PMC and the five-stage pipeline as intended MVP extensions. | Reduce implementation risk while retaining target functionality. | Pending |
+| 2026-12-04 | FR-01 | Approved reference caption. | Added an acceptance condition that factual research claims in the caption must have traceable sources or be clearly labelled as hypothetical. | Make the caption's scientific claims verifiable during team review. | User |
 
 
 ### Team Approval Checklist
@@ -902,7 +903,7 @@ replace human verification.
 - [ ] Select the first myth based on research feasibility.
 - [ ] Confirm fictional psychology practice identity.
 - [ ] Approve brand guidelines and parenting philosophy.
-- [ ] Approve the reference Instagram caption.
+- [ ] Approve the reference Instagram caption (factual research claims must have traceable sources or be clearly labelled as hypothetical).
 - [x] Confirm one English Instagram post as the sole content format.
 - [ ] Confirm Instagram post length and output requirements.
 - [ ] Confirm Europe PMC feasibility and contingency.
