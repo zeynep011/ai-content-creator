@@ -90,10 +90,13 @@ ai-content-creator/
 |   |-- knowledge_base.py
 |   |-- llm_integration.py
 |   |-- main.py
-|   `-- prompt_templates.py
+|   |-- prompt_templates.py
+|   `-- research_api.py
 |-- tests/
 |   |-- pytest.ini
 |   |-- test_setup.py
+|   |-- test_knowledge_base.py
+|   |-- test_research_api.py
 |   `-- test_secondary_knowledge_base.py
 `-- templates/
     `-- content_prompt.md
@@ -101,6 +104,26 @@ ai-content-creator/
 
 Keep required empty folders represented by a tracked `.gitkeep` file so they appear after cloning. Add project files under these shared folders and commit/push them for colleagues to receive the same structure. Local `.venv`, `.env`, and generated `outputs/` are intentionally not shared.
 
+## Secondary research and refresh
+
+`config/predefined_myths.json` stores the predefined myth IDs and Europe PMC search keywords separately from `knowledge_base/secondary/research.md`. The research document keeps citation metadata, abstracts or excerpts, findings, limitations, evidence type, relevant ages and retrieval dates in Markdown records keyed by stable source IDs.
+
+Refresh one myth's research from the repository root:
+
+```python
+from pathlib import Path
+
+from src.research_api import refresh_research_from_europe_pmc
+
+records = refresh_research_from_europe_pmc(
+    "M-001",
+    Path("config/predefined_myths.json"),
+    Path("knowledge_base/secondary/research.md"),
+)
+```
+
+The refresh reads the existing myth configuration and only writes the research document. It updates source metadata by stable ID, retains existing curated findings and limitations, and marks new results for human review before they are used in content.
+
 ## Current status
 
-The repository contains the initial project scaffold and curated FR-04 research records for myth M-001. Europe PMC live retrieval remains a Target feature under FR-03; an end-to-end content generation command is not available yet. See [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) for the planned functionality and acceptance criteria.
+The repository contains curated FR-04 research records for myth M-001 and an on-demand Europe PMC refresh function. New API records still need human relevance and evidence review; an end-to-end content generation command is not available yet. See [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) for the functional requirements and acceptance criteria.

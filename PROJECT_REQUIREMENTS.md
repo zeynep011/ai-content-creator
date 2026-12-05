@@ -247,10 +247,15 @@ Each scientific research record should contain:
 - Retrieval date.
 
 Predefined myth configurations and search keywords must
-be stored separately from research records.
+be stored separately from research records. The source of
+truth for these settings is `config/predefined_myths.json`.
 
 Refreshing scientific research must not overwrite
-predefined myth configurations.
+predefined myth configurations. Research records are keyed
+by stable source ID; refreshes update available source
+metadata while retaining curated findings, limitations,
+evidence type and age-applicability notes. New API records
+remain marked for human review until curated.
 
 External parenting trends and parental concerns may
 inform topic selection but must not be treated as
@@ -357,8 +362,8 @@ Named responsibilities must be agreed by the team.
 |----|-------------|---------------------|-------------|
 | FR-01 | Primary Knowledge Base - Core | Brand guidelines, product specifications and at least one approved reference caption are available. Factual research claims in the caption have traceable sources or are clearly labelled as hypothetical. All six editorial principles and required brand fields are included. | TODO |
 | FR-02 | Research Feasibility - Core | Relevant scientific evidence is identified for at least one predefined myth. Evidence relevance, age applicability and Europe PMC response are tested. | TODO |
-| FR-03 | Research API Wrapper - Target | Europe PMC retrieves abstracts and citation metadata. Missing fields, timeouts and API errors are handled. Mocked failure tests pass. | TODO |
-| FR-04 | Secondary Knowledge Base - Core | Scientific evidence is saved in research.md with source metadata preserved. Research refreshes do not overwrite predefined myth configurations. | TODO |
+| FR-03 | Research API Wrapper - Target | Europe PMC retrieves abstracts and citation metadata. Missing identifiers are skipped, missing fields are retained safely, timeouts and API errors are handled, and mocked success/failure tests pass. | Review / Testing |
+| FR-04 | Secondary Knowledge Base - Core | Curated scientific evidence is saved in `knowledge_base/secondary/research.md` with required citation and evidence metadata. Stable-ID refreshes retain existing metadata and curated notes, keep myth configuration in `config/predefined_myths.json`, and never write to that configuration. New API records are marked for human review. Fixture-based and mocked tests cover insert, refresh, metadata preservation and configuration immutability. | Review / Testing |
 | FR-05 | Document Processor - Core | Markdown documents from both knowledge bases are successfully loaded and parsed. Missing, empty or unreadable files produce clear errors. | TODO |
 | FR-06 | LLM Integration - Core | Valid OpenAI API credentials return a valid response. API failures and invalid outputs are handled appropriately. | TODO |
 | FR-07 | Monitor - Target | Relevant research is retrieved or refreshed on demand. Insufficient evidence is identified and generation stops when necessary. | TODO |
@@ -852,6 +857,7 @@ documented at card completion.
 | 2026-12-02 | TODO | ChatGPT | FR-01, FR-04 | Knowledge Base Design | Identify primary and secondary knowledge base requirements. | Planning draft | TODO | Pending | TODO |
 | 2026-12-02 | TODO | ChatGPT | FR-02 | API Research | Identify suitable scientific research APIs. | Planning draft | TODO | Pending | TODO |
 | 2026-12-03 | TODO | ChatGPT | PM-01 | Requirements Customisation | Consolidate both planning documents into PROJECT_REQUIREMENTS.md. | Requirements draft | TODO | Pending | TODO |
+| 2026-12-05 | Yasaman | Codex | FR-03, FR-04 | Implement secondary evidence refresh | Add a Europe PMC refresh wrapper and stable-ID Markdown updates that preserve curated metadata and the existing myth configuration. | Refresh path; pytest: 25 passed | Yes | Peer review pending; live API request not run. | Not committed |
 | 2026-12-04 | Yasaman | Codex | FR-04 | Curated Evidence Store | Add curated research with source metadata, separate predefined myths from research, and verify metadata/configuration separation. | Research records, myth configuration and focused tests | Yes | Pending peer review; live API retrieval remains under FR-03. | TODO |
 
 Additional implementation prompts will be recorded
@@ -889,6 +895,7 @@ replace human verification.
 
 | Date | Card / Requirement | Original Scope | Change | Reason | Approved By |
 |------|--------------------|----------------|--------|--------|-------------|
+| 2026-12-05 | FR-03, FR-04 | Refresh scientific evidence without overwriting predefined myth configuration. | Added Europe PMC retrieval and stable-ID updates in the established Markdown research format; preserved curated notes and existing records, and marked new results for review. | Meet FR-04 refresh criteria while retaining the approved configuration and current evidence. | User |
 | 2026-12-03 | PM-01 | Separate planning documents | Consolidated both documents into one requirements baseline. | Avoid duplicate scope and conflicting requirement IDs. | Pending |
 | 2026-12-03 | PM-01, FR-02 | Combined planning document proposed ages 2–6, subject to team approval | Confirmed parents and caregivers of children aged 3–12 as the target audience. | User confirmed the target age range for the project requirements. | User |
 | 2026-12-03 | FR-10 | Educational articles or Instagram captions | Confirmed one English Instagram post as the single content format; the MVP output is a text draft, with image and carousel generation out of scope. | User confirmed the content format. | User |
