@@ -46,7 +46,8 @@ The summaries below paraphrase the indexed abstracts and are not full-text repro
 - **Parenting myth ID:** M-001
 - **Article title:** Parent praise to toddlers predicts fourth grade academic achievement via children's incremental mindsets
 - **Authors:** Elizabeth A. Gunderson; Natalie S. Sorhagen; Susan J. Gripshover; Carol S. Dweck; Susan L. Goldman; Susan C. Levine
-- **Publication year:** 2018 (published online in 2017)
+- **Publication year:** 2018
+- **Publication date note:** Published online in 2017.
 - **DOI:** 10.1037/dev0000444
 - **PMID:** 29172567
 - **Source URL:** https://pubmed.ncbi.nlm.nih.gov/29172567/ ; https://pmc.ncbi.nlm.nih.gov/articles/PMC5826820/
