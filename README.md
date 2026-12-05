@@ -72,7 +72,7 @@ ai-content-creator/
 |-- README.md
 |-- requirements.txt
 |-- config/
-|   `-- .gitkeep
+|   `-- model_settings.json
 |-- knowledge_base/
 |   |-- primary/
 |   |   |-- brand_guidelines.md
@@ -89,6 +89,9 @@ ai-content-creator/
 |   |-- llm_integration.py
 |   |-- main.py
 |   `-- prompt_templates.py
+|-- tests/
+|   |-- pytest.ini
+|   `-- test_setup.py
 `-- templates/
     `-- content_prompt.md
 ```
