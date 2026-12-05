@@ -30,19 +30,25 @@ def research_record() -> ResearchRecord:
     )
 
 
-def content_brief() -> ContentBrief:
+def content_brief(
+    *,
+    applicable_age_group: str = "Approximately ages 10-11",
+    assessment_age_group: str | None = None,
+) -> ContentBrief:
     """Return a traceable validated brief fixture."""
+    if assessment_age_group is None:
+        assessment_age_group = applicable_age_group
     return ContentBrief(
         myth_id="M-001",
         myth_statement="Praising children for being smart makes them more motivated.",
         target_audience="Parents and caregivers of children aged 3-12",
-        applicable_age_group="Approximately ages 10-11",
+        applicable_age_group=applicable_age_group,
         evidence_assessment={
             "category": "partially_supported",
             "summary": "Evidence is limited to specific ages and contexts.",
             "source_ids": ["PMID:9686450"],
             "limitations": ["The study concerned fifth-grade students."],
-            "applicable_age_group": "Approximately ages 10-11",
+            "applicable_age_group": assessment_age_group,
             "evidence_sufficient": True,
         },
         scientific_findings=["Fixed-ability praise may affect responses to setbacks."],
@@ -95,6 +101,21 @@ def test_generates_valid_post_and_saves_readable_draft(tmp_path):
     assert REQUIRED_DISCLAIMER in saved
     assert "PMID:9686450" in saved
     assert "Praise for intelligence can undermine motivation" in saved
+
+
+def test_generates_post_with_differently_worded_age_context(tmp_path):
+    post = generate_instagram_post(
+        content_brief(
+            applicable_age_group="Children around ages 10-11",
+            assessment_age_group="Fifth-grade children in the cited study",
+        ),
+        [research_record()],
+        "Brand context.",
+        output_path=tmp_path / "draft.txt",
+        text_generator=generator_for(post_data()),
+    )
+
+    assert post.status == "draft"
 
 
 @pytest.mark.parametrize(
@@ -241,7 +262,6 @@ def test_does_not_save_when_provider_output_is_invalid(tmp_path):
 @pytest.mark.parametrize(
     "assessment_updates",
     [
-        {"evidence_sufficient": False},
         {"category": "insufficient_evidence"},
     ],
 )
@@ -273,3 +293,29 @@ def test_rejects_insufficient_brief_before_calling_provider(
 
     assert not provider_called
     assert not (tmp_path / "draft.txt").exists()
+
+
+def test_allows_partially_supported_brief_and_normalizes_sufficiency(tmp_path):
+    brief = content_brief().model_copy(
+        update={
+            "evidence_assessment": content_brief().evidence_assessment.model_copy(
+                update={"evidence_sufficient": False}
+            )
+        }
+    )
+    captured: dict[str, str] = {}
+
+    def diagnostic_provider(_system: str, user: str) -> str:
+        captured["user"] = user
+        return json.dumps(post_data())
+
+    post = generate_instagram_post(
+        brief,
+        [research_record()],
+        "Brand context.",
+        output_path=tmp_path / "draft.txt",
+        text_generator=diagnostic_provider,
+    )
+
+    assert post.status == "draft"
+    assert '"evidence_sufficient": true' in captured["user"]
