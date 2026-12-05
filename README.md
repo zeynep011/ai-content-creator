@@ -90,6 +90,7 @@ ai-content-creator/
 |   |-- knowledge_base.py
 |   |-- llm_integration.py
 |   |-- main.py
+|   |-- pipeline.py
 |   |-- prompt_templates.py
 |   `-- research_api.py
 |-- tests/
@@ -128,9 +129,19 @@ The refresh reads the existing myth configuration and only writes the research d
 
 The repository contains the initial project scaffold and curated FR-04 research records for myth M-001. FR-02 feasibility evidence confirms that the M-001 records are relevant, traceable and limited to the documented age coverage of approximately 10–11 years within the 3–12 target audience. The records do not support generalisation to ages 3–9 or 12.
 
-The repository includes an on-demand Europe PMC refresh wrapper. New API records need human relevance and evidence review before use; an end-to-end content generation command is not available yet.
+The repository includes an on-demand Europe PMC refresh wrapper and the core brief-to-draft CLI. The CLI uses curated research already in the secondary knowledge base; it does not refresh Europe PMC automatically. New API records need human review before use. Live Monitor and feedback-based Iterate remain target extensions pending FR-07 and FR-11.
 
-The FR-02 Europe PMC smoke test used PMID 9686450 with `EXT_ID:9686450 AND SRC:MED`, `format=json` and `pageSize=1`. The verified local response used API version 6.9, returned `hitCount: 1`, identified PMID `9686450` from source `MED`, listed authors Mueller CM and Dweck CS, and reported publication year 1998. JSON parsing succeeded. This records FR-02 feasibility evidence; the on-demand production refresh wrapper is implemented under FR-03. An end-to-end content generation command is not available yet. See [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) for the functional requirements and acceptance criteria.
+The FR-02 Europe PMC smoke test used PMID 9686450 with `EXT_ID:9686450 AND SRC:MED`, `format=json` and `pageSize=1`. The verified local response used API version 6.9, returned `hitCount: 1`, identified PMID `9686450` from source `MED`, listed authors Mueller CM and Dweck CS, and reported publication year 1998. JSON parsing succeeded. This records FR-02 feasibility evidence; the on-demand production refresh wrapper is implemented under FR-03. See [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) for the functional requirements and acceptance criteria.
+
+### Generate a core pipeline draft
+
+Set `OPENAI_API_KEY` in `.env` (or in the process environment), then run from the repository root:
+
+```powershell
+python -m src.main --myth-id M-001
+```
+
+The command loads the primary and secondary knowledge bases, uses only curated research records, generates a validated content brief and Instagram draft, and saves the draft under `outputs/`. Choose an explicit destination with `--output path/to/draft.txt`, or give additional direction with `--user-request "..."`. If no matching evidence is available or the brief assessment finds the evidence insufficient, the command stops without generating or saving a caption. Drafts are for human review and are not published automatically.
 
 ### FR-02 feasibility assessment
 
