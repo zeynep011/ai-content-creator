@@ -1,0 +1,21 @@
+SYSTEM MESSAGE
+
+You are a general-purpose assistant writing one English Instagram post for parents. Use only the request below. Do not use a company brand, custom knowledge base, supplied research records, or fictional practice identity. Do not invent citations or claim unsupported scientific facts.
+
+USER MESSAGE
+
+Write one generic ChatGPT-style Instagram post for this comparison.
+
+Parenting myth: Praising children for being smart makes them more motivated to learn.
+Target audience: Parents and caregivers of children aged 3-12
+Applicable age group: Fifth-grade students in the reported comparison; approximately ages 10-11.
+Content angle: A parent responding to a child's mistake.
+Format: English Instagram post with a headline, relatable scenario, explanation,
+practical takeaway, limitations, the exact disclaimer below, and three to five
+hashtags.
+
+The post is a neutral baseline. Do not mention Growing Minds Psychology or any
+custom practice philosophy. Do not cite supplied research records. Keep the
+publishable content within 2,200 characters.
+
+Required disclaimer: "This content is educational and does not constitute clinical advice."

@@ -373,7 +373,7 @@ Named responsibilities must be agreed by the team.
 | FR-11 | Iterate - Target | At least one feedback-based content regeneration is demonstrated. Evidence accuracy and brand alignment are rechecked. | TODO |
 | FR-12 | Pipeline Integration - Core / Target | Core: `python -m src.main --myth-id <ID>` loads the validated knowledge bases, predefined myth and curated research, builds a validated brief, generates a validated Instagram draft and saves it for review. Missing or insufficient matching evidence stops before caption generation and draft saving. The draft remains unpublished. Target: once FR-07 and FR-11 are available, the pipeline also runs Monitor and feedback-based Iterate, rechecking evidence and brand requirements. | Core path implemented and verified; target awaits FR-07 and FR-11 |
 | QA-01 | Scientific Credibility | Human reviewers verify substantive scientific claims, sources, limitations and age applicability. No fabricated references or unsupported claims remain. | TODO |
-| QA-02 | Uniqueness Testing | Generic and customised Instagram posts are compared using the same myth, audience and content format. Meaningful differentiation is documented. | TODO |
+| QA-02 | Uniqueness Testing | Generic and customised Instagram posts are compared using the same myth, audience and content format. Meaningful differentiation is documented. | Review / Testing — provisional evaluation recorded; human and peer decision pending |
 | QA-03 | Technical Testing | Relevant unit and integration tests pass. Each team member can run the application successfully. | TODO |
 
 
@@ -572,6 +572,30 @@ The scoring threshold is subject to team approval.
 
 AI-generated evaluations may support the assessment,
 but human reviewers make the final decision.
+
+### QA-02 Evaluation Record — M-001 (2026-12-05)
+
+The controlled comparison artifacts are stored under
+`docs/qa02/runs/m001_20261205T163341Z/`. Three generic/customised pairs used
+the same myth, target audience, applicable age group, model, Instagram format
+and approximate length. The customised outputs scored higher than the generic
+baselines in all three comparisons and included traceable source IDs, age
+context and Growing Minds Psychology framing.
+
+The evaluation remains provisional and is not an acceptance decision. The
+customised outputs received evidence-fidelity scores of 1/2 in all three
+comparisons because they overstate benefits of effort praise and phrase some
+observational findings too causally. The outputs also repeat the illustrative
+reference's puzzle scenario, and comparison C does not follow its requested
+parent-mistake angle. Human scientific review, editorial review and peer
+review must resolve these issues before QA-02 can move to Done.
+
+**Review handoff:** The reviewer should verify the saved prompts and outputs,
+confirm the scores and claim audit, assess scientific and safety concerns, and
+record the reviewer names and final decision in
+`docs/qa02/runs/m001_20261205T163341Z/qa02_scoring_template.md`. The card
+owner must not mark QA-02 Done; the reviewing team member moves it to Done
+only after the acceptance criteria are verified.
 
 
 ### MVP Acceptance Criteria
@@ -951,6 +975,7 @@ documented at card completion.
 | 2026-12-05 | TODO | Codex | FR-09 | Implement prompt templates | Add caption generation and quality review prompts, refine the existing brief prompt, and preserve compatibility with the FR-08 renderer. | Three prompt templates implemented; loader and FR-08 compatibility tests: 17 passed. | Yes | User approved the narrowed criteria; peer review pending. | TODO |
 | 2026-12-05 | Momina | Codex | FR-10 | Implement publish-ready Instagram content | Reuse the validated FR-08 brief, FR-09 caption prompt, shared LLM wrapper and contracts to generate one traceable Instagram draft; enforce required fields, disclaimer, hashtags and the 2,200-character limit; save a readable draft for human review. | Approved criteria implemented; focused FR-10 and FR-09 prompt-rendering tests: 15 passed; full suite: 98 passed, 1 intentionally skipped; git diff check passed. | Yes | Minor FR-10 dependency adjustment: clarified in the shared caption template that publishable-content length counts spaces and line breaks but excludes internal source IDs and reference metadata; live API testing deferred to integrated MVP testing. Peer and human review pending; no automated publishing or feedback loop implemented. | TODO |
 | 2026-12-05 | Momina | Codex | FR-10 | Address peer review feedback | Add a direct-call evidence gate to `generate_instagram_post` so briefs with `evidence_sufficient: false` or category `insufficient_evidence` are rejected before provider invocation or draft saving; add regression coverage. | Implemented with the shared `InsufficientEvidenceError`; focused FR-10 tests: 14 passed; full `tests/` suite: 100 passed, 1 skipped; diff check passed. | Yes | Peer and human review pending. | TODO |
+| 2026-12-05 | Momina | Codex | QA-02 | Prepare uniqueness evaluation handoff | Compare generic and customised M-001 Instagram outputs using controlled prompts, document scoring, traceability, editorial principles and Hivemind strategies, and prepare the review handoff. | Three controlled comparisons completed; customised outputs scored higher in each case (6/8, 6/8 and 5/8 versus 4/8 generic), but evidence fidelity scored 1/2 and style variation was not demonstrated. | Yes | Human scientific/editorial review and peer decision pending; QA-02 remains in Review / Testing. | TODO |
 
 Additional implementation prompts will be recorded
 throughout development.
