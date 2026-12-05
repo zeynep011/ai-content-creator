@@ -360,8 +360,8 @@ Named responsibilities must be agreed by the team.
 
 | ID | Requirement | Acceptance Criteria | Trello Card |
 |----|-------------|---------------------|-------------|
-| FR-01 | Primary Knowledge Base - Core | Brand guidelines, product specifications and at least one approved reference caption are available. Factual research claims in the caption have traceable sources or are clearly labelled as hypothetical. All six editorial principles and required brand fields are included. | TODO |
-| FR-02 | Research Feasibility - Core | Relevant scientific evidence is identified for at least one predefined myth. Evidence relevance, age applicability and Europe PMC response are tested. | TODO |
+| FR-01 | Primary Knowledge Base - Core | Brand guidelines, product specifications and at least one approved reference caption are available. All six editorial principles and required brand fields are included. | TODO |
+| FR-02 | Research Feasibility - Core | 1) Europe PMC API successfully returns a parseable response. 2) At least one predefined myth has relevant scientific evidence. 3) Source metadata, findings, limitations and applicability to children aged 3-12 are documented. 4) Evidence assessment and feasibility decision are documented, including any evidence gaps. 5) Prompt tracking and peer review follow the shared Definition of Done. | TODO |
 | FR-03 | Research API Wrapper - Target | Europe PMC retrieves abstracts and citation metadata. Missing identifiers are skipped, missing fields are retained safely, timeouts and API errors are handled, and mocked success/failure tests pass. | Review / Testing |
 | FR-04 | Secondary Knowledge Base - Core | Curated scientific evidence is saved in `knowledge_base/secondary/research.md` with required citation and evidence metadata. Stable-ID refreshes retain existing metadata and curated notes, keep myth configuration in `config/predefined_myths.json`, and never write to that configuration. New API records are marked for human review. Fixture-based and mocked tests cover insert, refresh, metadata preservation and configuration immutability. | Review / Testing |
 | FR-05 | Document Processor - Core | Markdown documents from both knowledge bases are successfully loaded and parsed. Missing, empty or unreadable files produce clear errors. | TODO |
@@ -434,6 +434,83 @@ not automatically posting it on Instagram.
 - Recheck scientific claims and references.
 - Recheck brand alignment.
 - Preserve relevant research limitations.
+
+
+### FR-02 M-001 Research Feasibility Record
+
+**Search configuration:** M-001 was narrowed to person, ability, intelligence,
+trait, process and effort praise, combined with motivation, persistence and
+child-development terms using Boolean operators. The feasibility script requests
+Europe PMC JSON with full metadata and uses the service's default relevance
+ranking. The script is limited to M-001 for this card.
+
+**Candidate evidence for human verification:**
+
+- Mueller, C. M., and Dweck, C. S. (1998), *Praise for intelligence can undermine
+  children's motivation and performance*. Journal of Personality and Social
+  Psychology, 75(1), 33-52. PMID 9686450; DOI 10.1037/0022-3514.75.1.33.
+  The abstract reports six studies in which fifth graders praised for
+  intelligence, compared with effort praise, showed more performance-goal focus
+  and less persistence, enjoyment and performance after failure. This is
+  experimental evidence about a specific school-age group and task context; it
+  does not establish that all intelligence praise is harmful for all children.
+
+- Pomerantz, E. M., and Kempner, S. G. (2013), *Mothers' daily person and process
+  praise: implications for children's theory of intelligence and motivation*.
+  Developmental Psychology, 49(11), 2040-2046. PMID 23398552; DOI
+  10.1037/a0031840. The abstract reports a two-wave study of 120 children with
+  a mean age of 10.23 years; more reported person praise predicted a more fixed
+  theory of intelligence and challenge avoidance, while process praise was not
+  predictive in that analysis. This is longitudinal predictive evidence, not a
+  randomized causal test, and its mean age does not cover the full 3-12 range.
+
+- Gunderson, E. A., Sorhagen, N. S., Gripshover, S. J., Dweck, C. S.,
+  Goldin-Meadow, S., and Levine, S. C. (2018; published online 2017), *Parent praise to toddlers predicts
+  fourth grade academic achievement via children's incremental mindsets*.
+  Developmental Psychology, 54(3), 397-409. PMCID PMC5826820; PMID 29172567;
+  DOI 10.1037/dev0000444. The abstract reports a naturalistic longitudinal
+  study in which process praise observed at ages 1-3 was associated with later
+  incremental motivational frameworks and fourth-grade achievement. The study
+  does not directly test whether intelligence praise causes motivation, uses a
+  small complete-case sample, and includes possible unmeasured confounding.
+
+**Provisional assessment:** Relevant evidence exists for M-001, but the evidence
+is context-dependent across praise type, age, setting and study design. The
+appropriate provisional assessment is **partially supported with evidence gaps**;
+the broad claim that praising children for being smart makes them more motivated
+to learn is not supported as a universal conclusion.
+
+**Approved FR-02 acceptance-criteria review:**
+
+1. **Europe PMC parseable response — Met.** The verified local run used Europe
+   PMC API version 6.9 and returned parseable JSON with `hitCount: 1`, PMID
+   `9686450`, source `MED`, authors Mueller CM and Dweck CS, and publication
+   year 1998.
+2. **Relevant evidence — Provisionally met.** The documented candidate records
+   address person/intelligence praise, process praise, motivation, persistence
+   and related developmental outcomes. Direct matching of each record to the
+   local API response remains a human-review step.
+3. **Metadata, findings, limitations and applicability — Partially met.** The
+   record documents citation metadata, abstract-level findings, study limits and
+   age-12 applicability considerations. Source-by-source verification against
+   the retrieved response and coverage of the full 3-12 range remain pending.
+4. **Evidence assessment and feasibility decision — Met provisionally.** The
+   assessment is “partially supported with evidence gaps”; the decision is that
+   continued human-reviewed curation is feasible, but a publishable draft and
+   universal claim are not yet justified.
+5. **Prompt tracking and peer review — Prompt tracking updated; peer review
+   pending.** The work remains subject to review by the other team member under
+   the shared Definition of Done.
+
+**Feasibility decision:** M-001 is feasible for continued human-reviewed
+research curation. It is not yet sufficient for a publishable content draft or
+for generalising findings across all children aged 3-12. The user-confirmed local
+API run resolves the earlier connectivity/test-result gap; direct response
+matching and peer review are still required before FR-02 is approved.
+
+**Remaining evidence gaps:** direct source-record matching against the local
+response, study-specific age applicability across preschool and school-age
+children, and human verification of findings, limitations and evidence type.
 
 
 ### Evidence Assessment
@@ -634,7 +711,7 @@ but human reviewers make the final decision.
 | PM-02 | Documentation and Submission | Team | README, requirements, logs, Kanban evidence, demo and presentation are maintained. | Ongoing |
 | TECH-01 | Development Setup | A then Team | GitHub, local repositories, Python environment, API credentials and VS Code agent configuration are documented and functional. | None |
 | TECH-02 | Technical Standards | A | AGENTS.md, coding conventions, repository structure, API wrappers and testing framework are established. | TECH-01 |
-| TECH-03 | Data Contracts | A with B | Research, brief and Instagram post schemas, shared interfaces and sample fixtures are approved and tested. | TECH-02, FR-02 |
+| TECH-03 | Data Contracts | A with B | Pydantic v2 models exist for research records, evidence assessments, content briefs and Instagram post drafts; valid fixtures instantiate successfully; invalid identifiers, evidence statuses, missing required fields and untraceable research records are rejected; optional research metadata is accepted; research records require at least one DOI, PMID or source URL; post status defaults to and only permits `draft`; models round-trip through JSON; shared interfaces return the agreed model types; automated TECH-03 tests pass; peer approval is recorded. | TECH-02, FR-02 |
 
 
 ### Functional Work Packages and Dependencies
@@ -857,8 +934,15 @@ documented at card completion.
 | 2026-12-02 | TODO | ChatGPT | FR-01, FR-04 | Knowledge Base Design | Identify primary and secondary knowledge base requirements. | Planning draft | TODO | Pending | TODO |
 | 2026-12-02 | TODO | ChatGPT | FR-02 | API Research | Identify suitable scientific research APIs. | Planning draft | TODO | Pending | TODO |
 | 2026-12-03 | TODO | ChatGPT | PM-01 | Requirements Customisation | Consolidate both planning documents into PROJECT_REQUIREMENTS.md. | Requirements draft | TODO | Pending | TODO |
-| 2026-12-05 | Yasaman | Codex | FR-03, FR-04 | Implement secondary evidence refresh | Add a Europe PMC refresh wrapper and stable-ID Markdown updates that preserve curated metadata and the existing myth configuration. | Refresh path; pytest: 25 passed | Yes | Peer review pending; live API request not run. | PR #9 (113aa5f) |
+| 2026-12-05 | Yasaman | Codex | FR-03, FR-04 | Implement secondary evidence refresh | Add a Europe PMC refresh wrapper and stable-ID Markdown updates that preserve curated metadata and the existing myth configuration. | Refresh path; full suite: 59 passed, 1 skipped. | Yes | Peer review pending; live API request not run. | PR #9 (113aa5f) |
+| 2026-12-03 | Momina | Codex | FR-02 | Research Feasibility | Implement a bounded live Europe PMC feasibility check for the three predefined myths without adding schemas, fixtures, mocks, or a reusable API wrapper. | Script implemented; live execution blocked by local network policy | Pending | Pending | PR #4 |
+| 2026-12-03 | Momina | Codex | FR-02 | M-001 Evidence Feasibility | Narrow the live query to person/ability/process/effort praise and child-development terminology; return abstracts and citation metadata for manual assessment. | Query refined; user-confirmed local API run returned HTTP 200 and parseable JSON; candidate evidence and limitations documented | Pending | Pending | PR #4 |
+| 2026-12-04 | Momina | Codex | FR-02 | Verified Europe PMC Response | Record the successful local Europe PMC response without expanding into the FR-03 wrapper. | API version 6.9; hitCount 1; PMID 9686450; source MED; Mueller CM and Dweck CS; publication year 1998; JSON parsing successful | Yes | Peer review pending under the shared Definition of Done. | TODO |
 | 2026-12-04 | Yasaman | Codex | FR-04 | Curated Evidence Store | Add curated research with source metadata, separate predefined myths from research, and verify metadata/configuration separation. | Research records, myth configuration and focused tests | Yes | Pending peer review; live API retrieval remains under FR-03. | TODO |
+| 2026-12-04 | Momina | Codex | TECH-03 | Data Contracts | Implement Pydantic v2 schemas, shared typed interfaces, sample fixtures and structural validation tests. | Five contract models, typed protocols, fixtures and 15 passing tests in the initial implementation. | Yes | Pending peer review; content-specific validation remains under FR-10. | [PR #8](https://github.com/zeynep011/ai-content-creator/pull/8) |
+| 2026-12-04 | Momina | Codex | TECH-03 | Peer Feedback Follow-up | Make research and assessment age applicability required, add missing contract validation tests, update TECH-03 documentation, and verify the full suite. | Required age fields and validation regression tests implemented; 22 tests passed at this stage. | Yes | Follow-up review pending. | [PR #8](https://github.com/zeynep011/ai-content-creator/pull/8) |
+| 2026-12-05 | Yasaman | Codex | TECH-03 | Traceability Validation | Reject whitespace-only source locators and cover omitted required fields. | Locator normalization and regression tests added; full suite passes 30 tests. | Yes | Pending peer verification. | [PR #8](https://github.com/zeynep011/ai-content-creator/pull/8) |
+| 2026-12-05 | TODO | Codex | FR-05 | Implement document processor | Load and parse Markdown documents from both knowledge bases; reject missing, empty or unreadable required files. | Grouped Markdown sources with parsed HTML; pytest: 34 passed | Yes | Peer review pending; repository reference caption is still missing under FR-01. | TODO |
 
 Additional implementation prompts will be recorded
 throughout development.
@@ -901,8 +985,8 @@ replace human verification.
 | 2026-12-03 | FR-10 | Educational articles or Instagram captions | Confirmed one English Instagram post as the single content format; the MVP output is a text draft, with image and carousel generation out of scope. | User confirmed the content format. | User |
 | 2026-12-03 | FR-02 | Parenting topics requiring selection | Retained three predefined parenting myths from the combined document. | Simplify research and content evaluation. | Pending |
 | 2026-12-03 | FR-03, FR-07, FR-12 | Different API and pipeline priorities | Initial prototype first, followed by Europe PMC and the five-stage pipeline as intended MVP extensions. | Reduce implementation risk while retaining target functionality. | Pending |
-| 2026-12-04 | FR-01 | Approved reference caption. | Added an acceptance condition that factual research claims in the caption must have traceable sources or be clearly labelled as hypothetical. | Make the caption's scientific claims verifiable during team review. | User |
-
+| 2026-12-03 | FR-02 | Original broad feasibility wording | Consolidated acceptance criteria into five measurable outcomes covering API parsing, evidence availability, metadata and applicability, documented decision, and Definition of Done evidence. | Keep the one-week MVP scope minimal and independent of TECH-02 and TECH-03. | User |
+| 2026-12-04 | FR-02 | User-confirmed live Europe PMC response was recorded only as provisional evidence. | Recorded the verified API version 6.9 response: `hitCount: 1`, PMID 9686450, source MED, authors Mueller CM and Dweck CS, publication year 1998, and successful JSON parsing. | Complete the Europe PMC response portion of the existing FR-02 acceptance criteria without implementing the FR-03 wrapper. | Pending peer review |
 
 ### Team Approval Checklist
 

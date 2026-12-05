@@ -1,6 +1,6 @@
 # Curated Scientific Research
 
-This file contains manually curated evidence records. Research is stored separately from the predefined myth configuration in `config/predefined_myths.json`. An API refresh must update evidence records without replacing that configuration. Live Europe PMC retrieval is a Target feature under FR-03 and is not implemented by this FR-04 core work.
+This file contains manually curated evidence records. Research is stored separately from the predefined myth configuration in `config/predefined_myths.json`. An API refresh must update evidence records without replacing that configuration. On-demand Europe PMC retrieval and refresh are implemented under FR-03; records returned by the API still require human review before they are used in content.
 
 The summaries below paraphrase the indexed abstracts and are not full-text reproductions. They are research notes, not a systematic review or clinical guidance. Evidence must be reviewed by a team member before it informs a public post.
 
