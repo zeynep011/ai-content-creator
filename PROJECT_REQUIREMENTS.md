@@ -369,7 +369,7 @@ Named responsibilities must be agreed by the team.
 | FR-07 | Monitor - Target | Relevant research is retrieved or refreshed on demand. Insufficient evidence is identified and generation stops when necessary. | TODO |
 | FR-08 | Brief Generation - Core | 1) A validated `ContentBrief` includes the selected myth, audience, age applicability, evidence assessment, findings, limitations, source IDs, content angle and practice perspective. 2) The brief and assessment cite only supplied research records for the selected myth, and assessment source IDs also appear in the brief. 3) The brief and assessment use the same age group, copied from at least one cited record; broader unsupported age claims are rejected. 4) Generation stops with a clear error when no records match the myth or the assessment is insufficient. 5) Mocked tests cover successful generation, input filtering, invalid JSON/schema, unknown source IDs, unsupported age groups and insufficient evidence. | TODO |
 | FR-09 | Prompt Templates - Core | 1) `content_brief.md`, `caption_generation.md`, and `quality_review.md` render with the existing template loader; the brief template remains compatible with FR-08. 2) Templates provide clear developer-authored instructions and labeled sections for relevant brand context, research, and user requests when supplied; no pipeline or data-contract changes are required. 3) The caption template covers all six editorial principles, style variation, evidence and age limits, professional safety, the exact disclaimer, three to five relevant hashtags, and the 2,200-character limit. 4) The review template checks those requirements and compares against an approved editorial reference when supplied; the hypothetical caption is style-only, and the review remains advisory for human reviewers. | TODO |
-| FR-10 | Instagram Post Generation - Core | A readable text draft for one Instagram post is generated and saved. Required fields, length, disclaimer, hashtags and citation IDs are validated. | TODO |
+| FR-10 | Instagram Post Generation - Core | A readable text draft for one Instagram post is generated and saved. Required fields, length, disclaimer, hashtags and citation IDs are validated. | Review / Testing |
 | FR-11 | Iterate - Target | At least one feedback-based content regeneration is demonstrated. Evidence accuracy and brand alignment are rechecked. | TODO |
 | FR-12 | Pipeline Integration - Core / Target | The basic pipeline runs successfully. The target extension integrates Monitor and Iterate. Insufficient evidence stops content generation. | TODO |
 | QA-01 | Scientific Credibility | Human reviewers verify substantive scientific claims, sources, limitations and age applicability. No fabricated references or unsupported claims remain. | TODO |
@@ -947,6 +947,7 @@ documented at card completion.
 | 2026-12-05 | Momina | Codex | FR-06 | Address PR #11 review feedback | Suppress the provider exception cause from formatted tracebacks and add a regression test using a fake secret. | `from None` added to the sanitized API error path; focused tests: 10 passed; full `tests/` suite: 51 passed, 1 skipped. | Yes | Reviewer-requested change only; awaiting peer verification. | PR #11 |
 | 2026-12-05 | TODO | Codex | FR-08 | Implement structured brief generation | Generate a schema-validated brief from supplied myth, research and brand context; accept only traceable source IDs and evidence-supported age applicability; stop when research is absent or evidence is insufficient. | Brief builder and dedicated prompt template implemented; full test suite: 83 passed, 1 skipped. | Yes | User approved the measurable acceptance criteria; peer review pending. | TODO |
 | 2026-12-05 | TODO | Codex | FR-09 | Implement prompt templates | Add caption generation and quality review prompts, refine the existing brief prompt, and preserve compatibility with the FR-08 renderer. | Three prompt templates implemented; loader and FR-08 compatibility tests: 17 passed. | Yes | User approved the narrowed criteria; peer review pending. | TODO |
+| 2026-12-05 | Momina | Codex | FR-10 | Implement publish-ready Instagram content | Reuse the validated FR-08 brief, FR-09 caption prompt, shared LLM wrapper and contracts to generate one traceable Instagram draft; enforce required fields, disclaimer, hashtags and the 2,200-character limit; save a readable draft for human review. | Focused FR-10 and prompt-rendering tests: 10 passed. Full-suite result recorded below. | Yes | Peer review pending; no automated publishing or feedback loop implemented. | TODO |
 
 Additional implementation prompts will be recorded
 throughout development.
@@ -960,7 +961,7 @@ coding-agent implementation evidence.
 | ID | Template / Purpose | Owner | Version | Last Reviewed | Notes |
 |----|--------------------|-------|---------|---------------|-------|
 | P-001 | templates/content_brief.md | TODO | 1.1 | 2026-12-05 | FR-08 brief generation; requires exact source IDs and cited-record age applicability, explicit insufficient-evidence handling, and the six editorial principles. |
-| P-002 | templates/caption_generation.md | TODO | 1.0 | 2026-12-05 | FR-09 evidence-based, brand-aligned Instagram post; covers style variation, source and age limits, safety, disclaimer, hashtags, and character limit. |
+| P-002 | templates/caption_generation.md | TODO | 1.1 | 2026-12-05 | FR-09 evidence-based, brand-aligned Instagram post; FR-10 consumes the same template and requests structured draft fields for shared-contract validation. |
 | P-003 | templates/quality_review.md | TODO | 1.0 | 2026-12-05 | FR-09 advisory review of evidence, source references, age applicability, editorial principles, style variation, post requirements, and safety. |
 
 Prompt templates must:
@@ -969,6 +970,14 @@ Prompt templates must:
 - Distinguish source material from instructions.
 - Follow approved brand guidelines.
 - Apply all six editorial principles.
+
+**FR-10 verification record (2026-12-05):** `src/post_generation.py` renders
+P-002 with the validated `ContentBrief` and supplied `ResearchRecord` values,
+validates the structured `InstagramPostDraft`, appends the exact required
+disclaimer, rejects unsupported or duplicate citation IDs, enforces three to
+five hashtags and the 2,200-character limit, and saves a readable draft under
+`outputs/` by default, including readable scientific reference metadata.
+Focused tests passed: 10. Full suite passed: 93 passed, 1 skipped.
 - Support the four Hivemind strategies.
 - Avoid unsupported scientific claims.
 - Preserve scientific source references.

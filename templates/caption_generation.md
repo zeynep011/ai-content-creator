@@ -85,5 +85,8 @@ validated.
 
 Do not diagnose, prescribe treatment, give individual clinical advice, invent
 credentials or outcomes, use confidential patient information, or present the
-draft as approved for publication. Return only the caption draft unless
-generation stopped for insufficient evidence.
+draft as approved for publication. Return one JSON object with these keys:
+`headline`, `caption`, `hashtags`, and `source_ids`. The `caption` value must
+contain the exact disclaimer. The `source_ids` value must contain only stable
+source IDs copied from the supplied records. Do not wrap the JSON in Markdown.
+This JSON is a draft for human review, not an approval for publication.

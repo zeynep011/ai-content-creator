@@ -1,0 +1,164 @@
+"""Focused FR-10 tests for Instagram post generation."""
+
+import json
+
+import pytest
+
+from src.post_generation import (
+    REQUIRED_DISCLAIMER,
+    InvalidPostResponseError,
+    generate_instagram_post,
+)
+from src.schemas import ContentBrief, ResearchRecord
+
+
+def research_record() -> ResearchRecord:
+    """Return the curated M-001 research fixture."""
+    return ResearchRecord(
+        stable_source_id="PMID:9686450",
+        myth_id="M-001",
+        article_title="Praise for intelligence can undermine motivation",
+        authors=["Claudia M. Mueller", "Carol S. Dweck"],
+        publication_year=1998,
+        doi="10.1037/0022-3517.75.1.33",
+        pmid="9686450",
+        findings="Fixed-ability praise affected responses to setbacks.",
+        limitations="The comparison concerned fifth-grade students.",
+        evidence_type="Experimental research",
+        relevant_age_group="Approximately ages 10-11",
+    )
+
+
+def content_brief() -> ContentBrief:
+    """Return a traceable validated brief fixture."""
+    return ContentBrief(
+        myth_id="M-001",
+        myth_statement="Praising children for being smart makes them more motivated.",
+        target_audience="Parents and caregivers of children aged 3-12",
+        applicable_age_group="Approximately ages 10-11",
+        evidence_assessment={
+            "category": "partially_supported",
+            "summary": "Evidence is limited to specific ages and contexts.",
+            "source_ids": ["PMID:9686450"],
+            "limitations": ["The study concerned fifth-grade students."],
+            "applicable_age_group": "Approximately ages 10-11",
+            "evidence_sufficient": True,
+        },
+        scientific_findings=["Fixed-ability praise may affect responses to setbacks."],
+        research_limitations=["The results do not cover all ages 3-12."],
+        source_ids=["PMID:9686450"],
+        suggested_content_angle="Explore what praise communicates after a setback.",
+        practice_perspective="Use curious, non-judgmental language.",
+    )
+
+
+def post_data(**overrides: object) -> dict[str, object]:
+    """Return a valid provider response with optional overrides."""
+    data: dict[str, object] = {
+        "headline": "Does calling a child smart always help?",
+        "caption": (
+            "When a child struggles, praise can shape what they think success means. "
+            "One study of fifth-grade students found that intelligence praise could "
+            "affect responses to setbacks. The evidence is limited to approximately "
+            "ages 10-11, so it does not support claims about every child aged 3-12. "
+            "Try praising effort, strategies, or persistence without turning it into "
+            "a formula. PMID:9686450\n\n"
+            f"{REQUIRED_DISCLAIMER}"
+        ),
+        "hashtags": ["#ParentingResearch", "#ChildPsychology", "#MindfulParenting"],
+        "source_ids": ["PMID:9686450"],
+    }
+    data.update(overrides)
+    return data
+
+
+def generator_for(payload: object):
+    """Build a fake text generator returning one JSON payload."""
+    return lambda _system, _user: json.dumps(payload)
+
+
+def test_generates_valid_post_and_saves_readable_draft(tmp_path):
+    output_path = tmp_path / "instagram-draft.txt"
+    post = generate_instagram_post(
+        content_brief(),
+        [research_record()],
+        "A curious, evidence-led psychology practice.",
+        output_path=output_path,
+        text_generator=generator_for(post_data()),
+    )
+
+    assert post.status == "draft"
+    assert output_path.exists()
+    saved = output_path.read_text(encoding="utf-8")
+    assert post.headline in saved
+    assert REQUIRED_DISCLAIMER in saved
+    assert "PMID:9686450" in saved
+    assert "Praise for intelligence can undermine motivation" in saved
+
+
+@pytest.mark.parametrize(
+    "overrides, message",
+    [
+        ({"source_ids": ["PMID:NOT-SUPPLIED"]}, "not supplied"),
+        ({"hashtags": ["#One", "#Two"]}, "three to five"),
+    ],
+)
+def test_rejects_invalid_post_requirements(tmp_path, overrides, message):
+    with pytest.raises(InvalidPostResponseError, match=message):
+        generate_instagram_post(
+            content_brief(),
+            [research_record()],
+            "Brand context.",
+            output_path=tmp_path / "draft.txt",
+            text_generator=generator_for(post_data(**overrides)),
+        )
+
+
+def test_rejects_post_over_2200_characters(tmp_path):
+    long_caption = "x" * 2_200 + "\n\n" + REQUIRED_DISCLAIMER
+    with pytest.raises(InvalidPostResponseError, match="2,200"):
+        generate_instagram_post(
+            content_brief(),
+            [research_record()],
+            "Brand context.",
+            output_path=tmp_path / "draft.txt",
+            text_generator=generator_for(post_data(caption=long_caption)),
+        )
+
+
+def test_appends_required_disclaimer_when_provider_omits_it(tmp_path):
+    post = generate_instagram_post(
+        content_brief(),
+        [research_record()],
+        "Brand context.",
+        output_path=tmp_path / "draft.txt",
+        text_generator=generator_for(
+            post_data(caption="A short evidence-grounded caption.")
+        ),
+    )
+
+    assert post.caption.endswith(REQUIRED_DISCLAIMER)
+
+
+def test_rejects_malformed_provider_response(tmp_path):
+    with pytest.raises(InvalidPostResponseError, match="valid JSON"):
+        generate_instagram_post(
+            content_brief(),
+            [research_record()],
+            "Brand context.",
+            output_path=tmp_path / "draft.txt",
+            text_generator=lambda _system, _user: "not JSON",
+        )
+
+
+def test_does_not_save_when_provider_output_is_invalid(tmp_path):
+    output_path = tmp_path / "draft.txt"
+    with pytest.raises(InvalidPostResponseError):
+        generate_instagram_post(
+            content_brief(),
+            [research_record()],
+            "Brand context.",
+            output_path=output_path,
+            text_generator=generator_for(post_data(source_ids=["PMID:bad"])),
+        )
+    assert not output_path.exists()
