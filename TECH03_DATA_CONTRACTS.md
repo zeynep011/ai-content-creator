@@ -36,6 +36,19 @@ Typed callable protocols are in `src/contracts.py`:
 Implementations must return these normalized models rather than raw API or LLM
 dictionaries. Europe PMC handling and Markdown parsing are outside this scope.
 
+## FR-08 brief validation
+
+`src/content_pipeline.py` implements `build_content_brief` using the shared
+`MythDefinition`, `ResearchRecord`, and `ContentBrief` contracts. The brief
+builder filters records to the selected myth, validates the LLM's JSON against
+`ContentBrief`, and checks that brief and assessment source IDs exist in the
+supplied records. Assessment source IDs must also appear in the brief. The
+brief and assessment must use the same age group, and that wording must match
+the relevant age group of a cited record. Missing matching records or an
+insufficient evidence assessment stop generation with a clear application
+error. These checks supplement structural schema validation; they do not
+replace scientific review by a qualified human reviewer.
+
 ## Testing
 
 `tests/test_schemas.py` covers valid models, required age applicability,
