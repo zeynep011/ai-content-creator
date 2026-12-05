@@ -7,7 +7,7 @@ from collections.abc import Callable, Sequence
 
 from pydantic import ValidationError
 
-from src.llm_integration import generate_text
+from src.llm_integration import generate_structured
 from src.prompt_templates import render_prompt_template
 from src.schemas import ContentBrief, EvidenceStatus, MythDefinition, ResearchRecord
 
@@ -81,9 +81,14 @@ def build_content_brief(
         brand_context=brand_context.strip(),
     )
 
-    generator = text_generator or generate_text
-    response = generator(SYSTEM_MESSAGE, user_message)
-    brief = _parse_content_brief(response)
+    if text_generator is None:
+        brief = generate_structured(
+            SYSTEM_MESSAGE,
+            user_message,
+            ContentBrief,
+        )
+    else:
+        brief = _parse_content_brief(text_generator(SYSTEM_MESSAGE, user_message))
     if brief.myth_id != myth.id:
         raise InvalidBriefResponseError(
             "The generated brief does not match the selected myth."

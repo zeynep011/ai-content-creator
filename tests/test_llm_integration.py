@@ -4,12 +4,14 @@ import traceback
 from types import SimpleNamespace
 
 import pytest
+from pydantic import BaseModel
 
 from src.llm_integration import (
     InvalidLLMResponseError,
     LLMIntegrationError,
     MissingCredentialsError,
     ModelSettings,
+    generate_structured,
     generate_text,
     load_model_settings,
 )
@@ -36,6 +38,12 @@ class FakeCompletions:
             raise self.error
         return self.response
 
+    def parse(self, **kwargs):
+        self.arguments = kwargs
+        if self.error:
+            raise self.error
+        return self.response
+
 
 class FakeClient:
     """Minimal client shape used by the wrapper tests."""
@@ -46,10 +54,32 @@ class FakeClient:
         )
 
 
+class StructuredPayload(BaseModel):
+    title: str
+    tags: list[str]
+
+
 def response_with_text(text: str):
     """Build the response shape returned by Chat Completions."""
     return SimpleNamespace(
         choices=[SimpleNamespace(message=SimpleNamespace(content=text))]
+    )
+
+
+def structured_response(
+    parsed=None,
+    *,
+    refusal: str | None = None,
+    finish_reason: str = "stop",
+):
+    """Build a parsed Chat Completions response for structured-output tests."""
+    return SimpleNamespace(
+        choices=[
+            SimpleNamespace(
+                finish_reason=finish_reason,
+                message=SimpleNamespace(parsed=parsed, refusal=refusal),
+            )
+        ]
     )
 
 
@@ -75,6 +105,87 @@ def test_generate_text_returns_non_empty_text_and_uses_configured_parameters():
         },
         {"role": "user", "content": "Explain the selected parenting myth."},
     ]
+
+
+def test_generate_structured_returns_typed_response_and_uses_shared_settings():
+    expected = StructuredPayload(title="A structured result", tags=["one", "two"])
+    client = FakeClient(response=structured_response(expected))
+
+    result = generate_structured(
+        "Return the requested structure.",
+        "Generate a small structured result.",
+        StructuredPayload,
+        client=client,
+        settings=SETTINGS,
+    )
+
+    assert result == expected
+    assert isinstance(result, StructuredPayload)
+    assert client.chat.completions.arguments["response_format"] is StructuredPayload
+    assert client.chat.completions.arguments["model"] == "gpt-4o-mini"
+    assert client.chat.completions.arguments["temperature"] == 0.3
+    assert client.chat.completions.arguments["max_completion_tokens"] == 1500
+
+
+def test_generate_structured_rejects_refusal():
+    client = FakeClient(response=structured_response(refusal="Not permitted."))
+
+    with pytest.raises(InvalidLLMResponseError, match="refused"):
+        generate_structured(
+            "System",
+            "User",
+            StructuredPayload,
+            client=client,
+            settings=SETTINGS,
+        )
+
+
+def test_generate_structured_rejects_incomplete_response():
+    payload = StructuredPayload(title="Partial", tags=[])
+    client = FakeClient(
+        response=structured_response(payload, finish_reason="length")
+    )
+
+    with pytest.raises(InvalidLLMResponseError, match="token limit"):
+        generate_structured(
+            "System",
+            "User",
+            StructuredPayload,
+            client=client,
+            settings=SETTINGS,
+        )
+
+
+def test_generate_structured_rejects_missing_or_wrong_parsed_payload():
+    for parsed in (None, {"title": "Not parsed", "tags": []}):
+        client = FakeClient(response=structured_response(parsed))
+        with pytest.raises(InvalidLLMResponseError, match="no parsed response"):
+            generate_structured(
+                "System",
+                "User",
+                StructuredPayload,
+                client=client,
+                settings=SETTINGS,
+            )
+
+
+def test_generate_structured_suppresses_provider_exception_details():
+    secret = "fake-provider-secret"
+    client = FakeClient(error=RuntimeError(secret))
+
+    with pytest.raises(LLMIntegrationError) as error:
+        generate_structured(
+            "System",
+            "User",
+            StructuredPayload,
+            client=client,
+            settings=SETTINGS,
+        )
+
+    formatted_traceback = "".join(
+        traceback.format_exception(error.type, error.value, error.tb)
+    )
+    assert secret not in formatted_traceback
 
 
 def test_openai_model_environment_override(monkeypatch):
