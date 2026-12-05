@@ -2,6 +2,12 @@
 
 Status: Provisional scoring completed; human scoring and peer review pending
 Generated at (UTC): 2026-12-05T16:34:44.846419+00:00
+
+Review handoff: This artifact is ready for colleague review. The reviewer
+should verify the saved prompts and outputs, confirm the provisional scores,
+review the claim-source audit and scientific/safety concerns, then complete the
+reviewer fields and final decision below. The QA-02 card must remain in Review /
+Testing until the reviewer verifies the acceptance criteria.
 Myth: M-001 — Praising children for being smart makes them more motivated to learn.
 Target audience: Parents and caregivers of children aged 3-12
 Applicable age group: Fifth-grade students in the reported comparison; approximately ages 10-11.
