@@ -1,0 +1,134 @@
+"""Unit tests for the FR-06 OpenAI integration."""
+
+from types import SimpleNamespace
+
+import pytest
+
+from src.llm_integration import (
+    InvalidLLMResponseError,
+    LLMIntegrationError,
+    MissingCredentialsError,
+    ModelSettings,
+    generate_text,
+    load_model_settings,
+)
+
+
+SETTINGS = ModelSettings(
+    model="gpt-4o-mini",
+    temperature=0.3,
+    output_token_limit=1500,
+)
+
+
+class FakeCompletions:
+    """Capture requests and return a configured response or error."""
+
+    def __init__(self, response=None, error=None):
+        self.response = response
+        self.error = error
+        self.arguments = None
+
+    def create(self, **kwargs):
+        self.arguments = kwargs
+        if self.error:
+            raise self.error
+        return self.response
+
+
+class FakeClient:
+    """Minimal client shape used by the wrapper tests."""
+
+    def __init__(self, response=None, error=None):
+        self.chat = SimpleNamespace(
+            completions=FakeCompletions(response=response, error=error)
+        )
+
+
+def response_with_text(text: str):
+    """Build the response shape returned by Chat Completions."""
+    return SimpleNamespace(
+        choices=[SimpleNamespace(message=SimpleNamespace(content=text))]
+    )
+
+
+def test_generate_text_returns_non_empty_text_and_uses_configured_parameters():
+    client = FakeClient(response=response_with_text("Generated text"))
+
+    result = generate_text(
+        "You are a psychology content assistant.",
+        "Explain the selected parenting myth.",
+        client=client,
+        settings=SETTINGS,
+    )
+
+    assert result == "Generated text"
+    arguments = client.chat.completions.arguments
+    assert arguments["model"] == "gpt-4o-mini"
+    assert arguments["temperature"] == 0.3
+    assert arguments["max_completion_tokens"] == 1500
+    assert arguments["messages"] == [
+        {
+            "role": "system",
+            "content": "You are a psychology content assistant.",
+        },
+        {"role": "user", "content": "Explain the selected parenting myth."},
+    ]
+
+
+def test_openai_model_environment_override(monkeypatch):
+    monkeypatch.setenv("OPENAI_MODEL", "custom-model")
+    client = FakeClient(response=response_with_text("Generated text"))
+
+    generate_text("System", "User", client=client, settings=SETTINGS)
+
+    assert client.chat.completions.arguments["model"] == "custom-model"
+
+
+def test_missing_credentials_raise_clear_error(monkeypatch):
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+
+    with pytest.raises(MissingCredentialsError, match="OPENAI_API_KEY"):
+        generate_text("System", "User", settings=SETTINGS)
+
+
+def test_api_failures_raise_sanitized_error():
+    client = FakeClient(error=RuntimeError("secret-key should not leak"))
+
+    with pytest.raises(LLMIntegrationError) as error:
+        generate_text("System", "User", client=client, settings=SETTINGS)
+
+    assert str(error.value) == (
+        "OpenAI request failed. Check credentials, network access, "
+        "and service availability."
+    )
+    assert "secret-key" not in str(error.value)
+
+
+@pytest.mark.parametrize("content", ["", "   ", None])
+def test_empty_response_is_rejected(content):
+    client = FakeClient(response=response_with_text(content))
+
+    with pytest.raises(InvalidLLMResponseError, match="empty response"):
+        generate_text("System", "User", client=client, settings=SETTINGS)
+
+
+def test_malformed_response_is_rejected():
+    client = FakeClient(response=SimpleNamespace(choices=[]))
+
+    with pytest.raises(InvalidLLMResponseError, match="malformed response"):
+        generate_text("System", "User", client=client, settings=SETTINGS)
+
+
+def test_invalid_messages_are_rejected_before_api_call():
+    client = FakeClient(response=response_with_text("unused"))
+
+    with pytest.raises(ValueError, match="system_message"):
+        generate_text(" ", "User", client=client, settings=SETTINGS)
+    assert client.chat.completions.arguments is None
+
+
+def test_load_model_settings_reads_shared_configuration():
+    settings = load_model_settings()
+
+    assert settings == SETTINGS
