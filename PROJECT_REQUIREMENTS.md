@@ -367,7 +367,7 @@ Named responsibilities must be agreed by the team.
 | FR-05 | Document Processor - Core | Markdown documents from both knowledge bases are successfully loaded and parsed. Missing, empty or unreadable files produce clear errors. | TODO |
 | FR-06 | LLM Integration - Core | 1) Configured OpenAI credentials produce a non-empty text response in a manual smoke test, while unit tests use a mocked client. 2) Mocked authentication, timeout/rate-limit and API failures raise clear application errors without exposing credentials. 3) Empty or malformed provider responses are rejected with a clear application error. | TODO |
 | FR-07 | Monitor - Target | Relevant research is retrieved or refreshed on demand. Insufficient evidence is identified and generation stops when necessary. | TODO |
-| FR-08 | Brief Generation - Core | A structured content brief is generated with scientific findings, limitations, valid source IDs and age applicability. | TODO |
+| FR-08 | Brief Generation - Core | 1) A validated `ContentBrief` includes the selected myth, audience, age applicability, evidence assessment, findings, limitations, source IDs, content angle and practice perspective. 2) The brief and assessment cite only supplied research records for the selected myth, and assessment source IDs also appear in the brief. 3) The brief and assessment use the same age group, copied from at least one cited record; broader unsupported age claims are rejected. 4) Generation stops with a clear error when no records match the myth or the assessment is insufficient. 5) Mocked tests cover successful generation, input filtering, invalid JSON/schema, unknown source IDs, unsupported age groups and insufficient evidence. | TODO |
 | FR-09 | Prompt Templates - Core | Three reusable prompt templates are available and reviewed against editorial principles, brand guidelines and safety requirements. | TODO |
 | FR-10 | Instagram Post Generation - Core | A readable text draft for one Instagram post is generated and saved. Required fields, length, disclaimer, hashtags and citation IDs are validated. | TODO |
 | FR-11 | Iterate - Target | At least one feedback-based content regeneration is demonstrated. Evidence accuracy and brand alignment are rechecked. | TODO |
@@ -945,6 +945,7 @@ documented at card completion.
 | 2026-12-05 | TODO | Codex | FR-05 | Implement document processor | Load and parse Markdown documents from both knowledge bases; reject missing, empty or unreadable required files. | Grouped Markdown sources with parsed HTML; pytest: 34 passed | Yes | Peer review pending; repository reference caption is still missing under FR-01. | TODO |
 | 2026-12-05 | Momina | Codex | FR-06 | Implement LLM integration | Implement the minimal OpenAI Chat Completions wrapper using shared model settings, environment credentials, timeout handling, sanitized API errors and response validation; add mocked unit tests. | Wrapper and focused tests implemented; full test suite: 51 passed, 1 skipped. Live smoke test passed with `load_dotenv('.env')` and returned `FR-06 smoke test.` | Yes | All three approved acceptance criteria verified; ready for peer review. No commit or PR created. | TODO |
 | 2026-12-05 | Momina | Codex | FR-06 | Address PR #11 review feedback | Suppress the provider exception cause from formatted tracebacks and add a regression test using a fake secret. | `from None` added to the sanitized API error path; focused tests: 10 passed; full `tests/` suite: 51 passed, 1 skipped. | Yes | Reviewer-requested change only; awaiting peer verification. | PR #11 |
+| 2026-12-05 | TODO | Codex | FR-08 | Implement structured brief generation | Generate a schema-validated brief from supplied myth, research and brand context; accept only traceable source IDs and evidence-supported age applicability; stop when research is absent or evidence is insufficient. | Brief builder and dedicated prompt template implemented; full test suite: 83 passed, 1 skipped. | Yes | User approved the measurable acceptance criteria; peer review pending. | TODO |
 
 Additional implementation prompts will be recorded
 throughout development.
@@ -957,7 +958,7 @@ coding-agent implementation evidence.
 
 | ID | Template / Purpose | Owner | Version | Last Reviewed | Notes |
 |----|--------------------|-------|---------|---------------|-------|
-| P-001 | templates/content_brief.md | TODO | 0.1 | TODO | Myth analysis, scientific evidence assessment and structured content brief. |
+| P-001 | templates/content_brief.md | TODO | 1.0 | TODO | FR-08 brief generation; requires exact source IDs and cited-record age applicability, with explicit insufficient-evidence handling. |
 | P-002 | templates/caption_generation.md | TODO | 0.1 | TODO | Evidence-based and brand-aligned Instagram post generation. |
 | P-003 | templates/quality_review.md | TODO | 0.1 | TODO | Review scientific accuracy, source references, age applicability, tone and editorial quality. |
 
@@ -982,6 +983,7 @@ replace human verification.
 | Date | Card / Requirement | Original Scope | Change | Reason | Approved By |
 |------|--------------------|----------------|--------|--------|-------------|
 | 2026-12-05 | FR-03, FR-04 | Refresh scientific evidence without overwriting predefined myth configuration. | Added Europe PMC retrieval and stable-ID updates in the established Markdown research format; preserved curated notes and existing records, and marked new results for review. | Meet FR-04 refresh criteria while retaining the approved configuration and current evidence. | User |
+| 2026-12-05 | FR-08 | Brief acceptance criteria were broad and did not define source-ID validation, age-scope checks or insufficient-evidence behavior. | Approved measurable criteria requiring exact traceability to supplied records, cited-record age applicability, and stopping when matching research is absent or evidence is insufficient. | Make FR-08 behavior and verification criteria concrete before implementation. | User |
 | 2026-12-03 | PM-01 | Separate planning documents | Consolidated both documents into one requirements baseline. | Avoid duplicate scope and conflicting requirement IDs. | Pending |
 | 2026-12-03 | PM-01, FR-02 | Combined planning document proposed ages 2–6, subject to team approval | Confirmed parents and caregivers of children aged 3–12 as the target audience. | User confirmed the target age range for the project requirements. | User |
 | 2026-12-03 | FR-10 | Educational articles or Instagram captions | Confirmed one English Instagram post as the single content format; the MVP output is a text draft, with image and carousel generation out of scope. | User confirmed the content format. | User |
