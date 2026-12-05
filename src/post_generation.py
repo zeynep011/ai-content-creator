@@ -13,14 +13,14 @@ from pydantic import ValidationError
 from src.content_pipeline import (
     InsufficientEvidenceError,
     InvalidBriefResponseError,
-    _validate_age_applicability,
+    _evidence_allows_draft,
+    _normalize_evidence_sufficiency,
     _validate_source_ids,
 )
 from src.llm_integration import generate_structured
 from src.prompt_templates import render_prompt_template
 from src.schemas import (
     ContentBrief,
-    EvidenceStatus,
     InstagramPostDraft,
     ResearchRecord,
 )
@@ -66,6 +66,7 @@ def generate_instagram_post(
 ) -> InstagramPostDraft:
     """Generate, validate, and save one readable Instagram post draft."""
     _validate_inputs(brief, research_records, brand_context, user_request)
+    brief = _normalize_evidence_sufficiency(brief)
     _validate_evidence_sufficiency(brief)
     _validate_brief_traceability(brief, research_records)
 
@@ -121,7 +122,7 @@ def _validate_brief_traceability(
     brief: ContentBrief,
     research_records: Sequence[ResearchRecord],
 ) -> None:
-    """Recheck the shared brief's evidence and age traceability at this boundary."""
+    """Recheck the shared brief's evidence traceability at this boundary."""
     matching_records = [
         record for record in research_records if record.myth_id == brief.myth_id
     ]
@@ -131,7 +132,6 @@ def _validate_brief_traceability(
         )
     try:
         _validate_source_ids(brief, matching_records)
-        _validate_age_applicability(brief, matching_records)
     except (InvalidBriefResponseError, ValueError) as error:
         raise InvalidPostResponseError(
             "The content brief is not traceable to supplied research."
@@ -141,10 +141,7 @@ def _validate_brief_traceability(
 def _validate_evidence_sufficiency(brief: ContentBrief) -> None:
     """Reject briefs that are not approved for evidence-grounded generation."""
     assessment = brief.evidence_assessment
-    if (
-        not assessment.evidence_sufficient
-        or assessment.category == EvidenceStatus.INSUFFICIENT_EVIDENCE
-    ):
+    if not _evidence_allows_draft(brief):
         raise InsufficientEvidenceError(
             f"Evidence is insufficient to generate a post for myth {brief.myth_id}."
         )

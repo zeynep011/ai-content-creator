@@ -38,6 +38,26 @@ SYSTEM_MESSAGE = (
 TextGenerator = Callable[[str, str], str]
 
 
+def _normalize_evidence_sufficiency(brief: ContentBrief) -> ContentBrief:
+    """Derive the compatibility flag from the authoritative evidence category."""
+    expected = (
+        brief.evidence_assessment.category != EvidenceStatus.INSUFFICIENT_EVIDENCE
+    )
+    if brief.evidence_assessment.evidence_sufficient == expected:
+        return brief
+    assessment = brief.evidence_assessment.model_copy(
+        update={"evidence_sufficient": expected}
+    )
+    return brief.model_copy(update={"evidence_assessment": assessment})
+
+
+def _evidence_allows_draft(brief: ContentBrief) -> bool:
+    """Return whether the evidence category supports a responsible draft."""
+    return (
+        brief.evidence_assessment.category != EvidenceStatus.INSUFFICIENT_EVIDENCE
+    )
+
+
 def build_content_brief(
     myth: MythDefinition,
     research_records: Sequence[ResearchRecord],
@@ -48,8 +68,8 @@ def build_content_brief(
     """Generate a validated, source-traceable brief for one predefined myth.
 
     Research records for other myths are excluded before prompt construction.
-    The generated source IDs and age group are then checked against the
-    selected myth's supplied records. Insufficient evidence stops the stage.
+    The generated source IDs are checked against the selected myth's supplied
+    records. Insufficient evidence stops the stage.
     """
     matching_records = [
         record for record in research_records if record.myth_id == myth.id
@@ -89,6 +109,7 @@ def build_content_brief(
         )
     else:
         brief = _parse_content_brief(text_generator(SYSTEM_MESSAGE, user_message))
+    brief = _normalize_evidence_sufficiency(brief)
     if brief.myth_id != myth.id:
         raise InvalidBriefResponseError(
             "The generated brief does not match the selected myth."
@@ -98,16 +119,12 @@ def build_content_brief(
             "The generated brief changed the selected myth statement."
         )
 
-    if (
-        not brief.evidence_assessment.evidence_sufficient
-        or brief.evidence_assessment.category is EvidenceStatus.INSUFFICIENT_EVIDENCE
-    ):
+    if not _evidence_allows_draft(brief):
         raise InsufficientEvidenceError(
             f"Evidence is insufficient to generate a brief for myth {myth.id}."
         )
 
     _validate_source_ids(brief, matching_records)
-    _validate_age_applicability(brief, matching_records)
     return brief
 
 
@@ -155,30 +172,4 @@ def _validate_source_ids(
     if not set(assessment_source_ids).issubset(brief_source_ids):
         raise InvalidBriefResponseError(
             "Evidence assessment source IDs must also appear in the brief."
-        )
-
-
-def _validate_age_applicability(
-    brief: ContentBrief,
-    research_records: Sequence[ResearchRecord],
-) -> None:
-    """Ensure the brief's stated age group is explicitly supported by a cited record."""
-    normalized_brief_age = " ".join(brief.applicable_age_group.split()).casefold()
-    normalized_assessment_age = " ".join(
-        brief.evidence_assessment.applicable_age_group.split()
-    ).casefold()
-    if normalized_brief_age != normalized_assessment_age:
-        raise InvalidBriefResponseError(
-            "The brief and evidence assessment must use the same applicable age group."
-        )
-
-    cited_ids = set(brief.source_ids)
-    supported_age_groups = {
-        " ".join(record.relevant_age_group.split()).casefold()
-        for record in research_records
-        if record.stable_source_id in cited_ids
-    }
-    if normalized_brief_age not in supported_age_groups:
-        raise InvalidBriefResponseError(
-            "The applicable age group must match an age group in a cited research record."
         )

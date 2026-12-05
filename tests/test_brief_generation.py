@@ -97,6 +97,13 @@ def test_build_content_brief_returns_valid_brief_and_uses_matching_research():
     assert "PMID:9686450" in captured["user"]
     assert "PMID:9999999" not in captured["user"]
     assert "A curious, evidence-led psychology practice." in captured["user"]
+    rendered_prompt = " ".join(captured["user"].split())
+    assert "does not need to cover that entire age range" in rendered_prompt
+    assert (
+        "Do not classify partially supported evidence as insufficient"
+        in rendered_prompt
+    )
+    assert "Do not force specific ages into the brief" in rendered_prompt
     assert "JSON" in captured["system"]
 
 
@@ -122,7 +129,6 @@ def test_build_content_brief_stops_before_llm_without_matching_research():
 @pytest.mark.parametrize(
     "assessment_overrides",
     [
-        {"evidence_sufficient": False},
         {"category": "insufficient_evidence"},
     ],
 )
@@ -143,6 +149,25 @@ def test_build_content_brief_stops_when_evidence_is_insufficient(
             "Brand context.",
             text_generator=generator_for(payload),
         )
+
+
+def test_build_content_brief_derives_sufficiency_from_category():
+    payload = brief_data(
+        evidence_assessment={
+            **brief_data()["evidence_assessment"],
+            "evidence_sufficient": False,
+        }
+    )
+
+    brief = build_content_brief(
+        MYTH,
+        [research_record()],
+        "Brand context.",
+        text_generator=generator_for(payload),
+    )
+
+    assert brief.evidence_assessment.category.value == "partially_supported"
+    assert brief.evidence_assessment.evidence_sufficient is True
 
 
 def test_build_content_brief_rejects_source_ids_not_in_research():
@@ -173,39 +198,27 @@ def test_build_content_brief_rejects_assessment_ids_missing_from_brief():
         )
 
 
-def test_build_content_brief_rejects_age_group_not_supported_by_cited_record():
+def test_build_content_brief_accepts_differently_worded_age_context():
     payload = brief_data(
-        applicable_age_group="Ages 3-12",
+        applicable_age_group="Children around ages 10-11",
         evidence_assessment={
             **brief_data()["evidence_assessment"],
-            "applicable_age_group": "Ages 3-12",
+            "applicable_age_group": "Fifth-grade children in the cited study",
         },
     )
 
-    with pytest.raises(InvalidBriefResponseError, match="must match an age group"):
-        build_content_brief(
-            MYTH,
-            [research_record()],
-            "Brand context.",
-            text_generator=generator_for(payload),
-        )
-
-
-def test_build_content_brief_rejects_different_assessment_age_group():
-    payload = brief_data(
-        evidence_assessment={
-            **brief_data()["evidence_assessment"],
-            "applicable_age_group": "Ages 10-11",
-        }
+    brief = build_content_brief(
+        MYTH,
+        [research_record()],
+        "Brand context.",
+        text_generator=generator_for(payload),
     )
 
-    with pytest.raises(InvalidBriefResponseError, match="same applicable age group"):
-        build_content_brief(
-            MYTH,
-            [research_record()],
-            "Brand context.",
-            text_generator=generator_for(payload),
-        )
+    assert brief.applicable_age_group == "Children around ages 10-11"
+    assert (
+        brief.evidence_assessment.applicable_age_group
+        == "Fifth-grade children in the cited study"
+    )
 
 
 def test_build_content_brief_rejects_response_for_different_myth():
