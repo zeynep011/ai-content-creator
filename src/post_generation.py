@@ -181,22 +181,28 @@ def _validate_post(
     if len(post.source_ids) != len(cited_source_ids):
         raise InvalidPostResponseError("The draft contains duplicate citation IDs.")
 
-    complete_text = _format_draft(post)
-    if len(complete_text) > MAX_POST_CHARACTERS:
+    publishable_text = _format_publishable_text(post)
+    if len(publishable_text) > MAX_POST_CHARACTERS:
         raise InvalidPostResponseError(
             "The complete post is longer than 2,200 characters."
         )
 
 
-def _format_draft(post: InstagramPostDraft) -> str:
-    """Return the readable text representation used for length validation and saving."""
+def _format_publishable_text(post: InstagramPostDraft) -> str:
+    """Return publishable content, excluding internal traceability metadata."""
     return "\n\n".join(
         (
             post.headline.strip(),
             post.caption.strip(),
-            "Sources: " + ", ".join(post.source_ids),
-            "Hashtags: " + " ".join(post.hashtags),
+            " ".join(post.hashtags),
         )
+    )
+
+
+def _format_draft(post: InstagramPostDraft) -> str:
+    """Return the readable draft representation including internal source IDs."""
+    return "\n\n".join(
+        (_format_publishable_text(post), "Sources: " + ", ".join(post.source_ids))
     )
 
 

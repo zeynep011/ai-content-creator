@@ -68,9 +68,11 @@ question, or counterintuitive question. Avoid sensationalism and copying the
 reference's wording or distinctive structure.
 
 ## Output Requirements
-Write one text draft for one Instagram post. Keep the complete post, including
-headline, caption, source IDs, disclaimer, and hashtags, to 2,200 characters
-or fewer. Include:
+Write one text draft for one Instagram post. Keep the publishable content,
+including headline, caption, disclaimer, and hashtags, to 2,200 characters or
+fewer, counting spaces and line breaks. Internal source IDs and full scientific
+reference metadata are retained alongside the draft and are excluded from this
+character count. Include:
 
 - An engaging, non-sensational headline and an introduction to the myth.
 - A relatable scenario, scientific explanation, and age-specific context.

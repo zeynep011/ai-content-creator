@@ -114,6 +114,48 @@ def test_rejects_invalid_post_requirements(tmp_path, overrides, message):
         )
 
 
+def test_rejects_malformed_hashtag_format(tmp_path):
+    with pytest.raises(InvalidPostResponseError, match="non-empty hashtag"):
+        generate_instagram_post(
+            content_brief(),
+            [research_record()],
+            "Brand context.",
+            output_path=tmp_path / "draft.txt",
+            text_generator=generator_for(
+                post_data(
+                    hashtags=["ParentingResearch", "#ChildPsychology", "#MindfulParenting"]
+                )
+            ),
+        )
+
+
+def test_rejects_duplicate_citation_ids(tmp_path):
+    with pytest.raises(InvalidPostResponseError, match="duplicate citation"):
+        generate_instagram_post(
+            content_brief(),
+            [research_record()],
+            "Brand context.",
+            output_path=tmp_path / "draft.txt",
+            text_generator=generator_for(
+                post_data(source_ids=["PMID:9686450", "PMID:9686450"])
+            ),
+        )
+
+
+def test_rejects_citation_id_absent_from_validated_brief(tmp_path):
+    additional_record = research_record().model_copy(
+        update={"stable_source_id": "PMID:9999999", "pmid": "9999999"}
+    )
+    with pytest.raises(InvalidPostResponseError, match="absent from the validated brief"):
+        generate_instagram_post(
+            content_brief(),
+            [research_record(), additional_record],
+            "Brand context.",
+            output_path=tmp_path / "draft.txt",
+            text_generator=generator_for(post_data(source_ids=["PMID:9999999"])),
+        )
+
+
 def test_rejects_post_over_2200_characters(tmp_path):
     long_caption = "x" * 2_200 + "\n\n" + REQUIRED_DISCLAIMER
     with pytest.raises(InvalidPostResponseError, match="2,200"):
@@ -123,6 +165,37 @@ def test_rejects_post_over_2200_characters(tmp_path):
             "Brand context.",
             output_path=tmp_path / "draft.txt",
             text_generator=generator_for(post_data(caption=long_caption)),
+        )
+
+
+def test_excludes_internal_source_ids_and_reference_metadata_from_length(
+    tmp_path,
+):
+    record = research_record().model_copy(
+        update={"article_title": "A very long reference title " * 200}
+    )
+    post = generate_instagram_post(
+        content_brief(),
+        [record],
+        "Brand context.",
+        output_path=tmp_path / "draft.txt",
+        text_generator=generator_for(post_data()),
+    )
+
+    assert post.status == "draft"
+    saved = (tmp_path / "draft.txt").read_text(encoding="utf-8")
+    assert "A very long reference title" in saved
+
+
+def test_spaces_and_line_breaks_count_toward_publishable_limit(tmp_path):
+    caption = "x" * 2_100 + "\n\n" + REQUIRED_DISCLAIMER
+    with pytest.raises(InvalidPostResponseError, match="2,200"):
+        generate_instagram_post(
+            content_brief(),
+            [research_record()],
+            "Brand context.",
+            output_path=tmp_path / "draft.txt",
+            text_generator=generator_for(post_data(caption=caption)),
         )
 
 
