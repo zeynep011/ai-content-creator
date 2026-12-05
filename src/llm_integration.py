@@ -139,10 +139,10 @@ def generate_text(
             max_completion_tokens=request_settings.output_token_limit,
             timeout=timeout_seconds,
         )
-    except Exception as error:
+    except Exception:
         raise LLMIntegrationError(
             "OpenAI request failed. Check credentials, network access, "
             "and service availability."
-        ) from error
+        ) from None
 
     return _extract_text(response)

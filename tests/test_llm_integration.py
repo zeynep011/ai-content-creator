@@ -1,5 +1,6 @@
 """Unit tests for the FR-06 OpenAI integration."""
 
+import traceback
 from types import SimpleNamespace
 
 import pytest
@@ -92,17 +93,22 @@ def test_missing_credentials_raise_clear_error(monkeypatch):
         generate_text("System", "User", settings=SETTINGS)
 
 
-def test_api_failures_raise_sanitized_error():
-    client = FakeClient(error=RuntimeError("secret-key should not leak"))
+def test_api_failures_suppress_provider_exception_from_traceback():
+    secret = "fake-provider-secret"
+    client = FakeClient(error=RuntimeError(secret))
 
     with pytest.raises(LLMIntegrationError) as error:
         generate_text("System", "User", client=client, settings=SETTINGS)
+
+    formatted_traceback = "".join(
+        traceback.format_exception(error.type, error.value, error.tb)
+    )
 
     assert str(error.value) == (
         "OpenAI request failed. Check credentials, network access, "
         "and service availability."
     )
-    assert "secret-key" not in str(error.value)
+    assert secret not in formatted_traceback
 
 
 @pytest.mark.parametrize("content", ["", "   ", None])
