@@ -213,7 +213,7 @@ child psychology practice.
 |------|------------------|
 | brand_guidelines.md | Brand identity, mission, values, target audience, tone of voice, editorial principles, business objectives, terminology and proposed visual identity. |
 | product_specs.md | Fictional psychological services, professional expertise, therapeutic philosophy, parenting methodology and professional boundaries. |
-| past_content/ | At least one team-approved reference Instagram caption demonstrating the desired writing style and content structure. |
+| past_content/ | At least one team-approved reference Instagram caption demonstrating the desired writing style and content structure. Factual research claims must have traceable sources; unsupported examples must be clearly labelled as hypothetical. |
 
 The primary knowledge base must distinguish illustrative
 examples from actual historical content.
@@ -977,7 +977,6 @@ replace human verification.
 | 2026-12-03 | FR-02 | Original broad feasibility wording | Consolidated acceptance criteria into five measurable outcomes covering API parsing, evidence availability, metadata and applicability, documented decision, and Definition of Done evidence. | Keep the one-week MVP scope minimal and independent of TECH-02 and TECH-03. | User |
 | 2026-12-04 | FR-02 | User-confirmed live Europe PMC response was recorded only as provisional evidence. | Recorded the verified API version 6.9 response: `hitCount: 1`, PMID 9686450, source MED, authors Mueller CM and Dweck CS, publication year 1998, and successful JSON parsing. | Complete the Europe PMC response portion of the existing FR-02 acceptance criteria without implementing the FR-03 wrapper. | Pending peer review |
 
-
 ### Team Approval Checklist
 
 - [x] Confirm target audience aged 3–12.
@@ -985,7 +984,7 @@ replace human verification.
 - [ ] Select the first myth based on research feasibility.
 - [ ] Confirm fictional psychology practice identity.
 - [ ] Approve brand guidelines and parenting philosophy.
-- [ ] Approve the reference Instagram caption.
+- [ ] Approve the reference Instagram caption (factual research claims must have traceable sources or be clearly labelled as hypothetical).
 - [x] Confirm one English Instagram post as the sole content format.
 - [ ] Confirm Instagram post length and output requirements.
 - [ ] Confirm Europe PMC feasibility and contingency.
