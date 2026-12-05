@@ -46,7 +46,7 @@ In VS Code, select the interpreter in the project `.venv`: `.venv/Scripts/python
 
 ## Configure local credentials
 
-Copy `.env.example` to `.env` and add your own API key to `.env`. Keep `.env` local; it is excluded from Git. Do not put credentials in `.env.example`, source files, prompts, or commits. The application scaffold does not yet make a live API call, so an API key is only needed when using the implemented LLM integration.
+Copy `.env.example` to `.env` and add your own API key to `.env`. Keep `.env` local; it is excluded from Git. Do not put credentials in `.env.example`, source files, prompts, or commits. Generating a draft through the CLI makes OpenAI API calls and requires a valid key. Unit and integration tests use mocked API clients and do not require live credentials.
 
 Windows PowerShell:
 
@@ -142,6 +142,23 @@ python -m src.main --myth-id M-001
 ```
 
 The command loads the primary and secondary knowledge bases, uses only curated research records, generates a validated content brief and Instagram draft, and saves the draft under `outputs/`. Choose an explicit destination with `--output path/to/draft.txt`, or give additional direction with `--user-request "..."`. If no matching evidence is available or the brief assessment finds the evidence insufficient, the command stops without generating or saving a caption. Drafts are for human review and are not published automatically.
+
+## Run tests and API smoke checks
+
+From the repository root, run the unit and mocked integration suite with:
+
+```powershell
+python -m pytest -v
+```
+
+The optional live Europe PMC smoke test checks that the public API returns a parseable response for the known PMID. It requires outbound network access.
+
+```powershell
+$env:RUN_LIVE_EUROPE_PMC_TESTS = "1"
+python -m pytest -v tests/test_fr02_research_feasibility.py -k europe_pmc
+```
+
+To smoke-test the live OpenAI integration, configure `OPENAI_API_KEY` as described above and run the core pipeline command. It sends brief and caption requests and saves a draft for review.
 
 ### FR-02 feasibility assessment
 

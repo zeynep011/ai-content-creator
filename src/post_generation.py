@@ -16,7 +16,7 @@ from src.content_pipeline import (
     _validate_age_applicability,
     _validate_source_ids,
 )
-from src.llm_integration import generate_text
+from src.llm_integration import generate_structured
 from src.prompt_templates import render_prompt_template
 from src.schemas import (
     ContentBrief,
@@ -86,9 +86,15 @@ def generate_instagram_post(
         editorial_reference=editorial_reference.strip(),
     )
 
-    generator = text_generator or generate_text
-    response = generator(SYSTEM_MESSAGE, user_message)
-    post = _ensure_disclaimer(_parse_post_response(response))
+    if text_generator is None:
+        post = generate_structured(
+            SYSTEM_MESSAGE,
+            user_message,
+            InstagramPostDraft,
+        )
+    else:
+        post = _parse_post_response(text_generator(SYSTEM_MESSAGE, user_message))
+    post = _ensure_disclaimer(post)
     _validate_post(post, brief, research_records)
     _save_draft(post, brief, research_records, output_path)
     return post

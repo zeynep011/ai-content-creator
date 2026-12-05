@@ -107,12 +107,20 @@ def configure_cli(
     calls: list[tuple[str, str]] = []
     response_json = iter(json.dumps(response) for response in responses)
 
-    def fake_generate_text(system_message: str, user_message: str) -> str:
+    def fake_generate_structured(
+        system_message: str,
+        user_message: str,
+        response_model: type,
+    ):
         calls.append((system_message, user_message))
-        return next(response_json)
+        return response_model.model_validate_json(next(response_json))
 
-    monkeypatch.setattr(content_pipeline, "generate_text", fake_generate_text)
-    monkeypatch.setattr(post_generation, "generate_text", fake_generate_text)
+    monkeypatch.setattr(
+        content_pipeline, "generate_structured", fake_generate_structured
+    )
+    monkeypatch.setattr(
+        post_generation, "generate_structured", fake_generate_structured
+    )
     return calls
 
 
