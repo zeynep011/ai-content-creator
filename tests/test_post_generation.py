@@ -4,6 +4,7 @@ import json
 
 import pytest
 
+from src.content_pipeline import InsufficientEvidenceError
 from src.post_generation import (
     REQUIRED_DISCLAIMER,
     InvalidPostResponseError,
@@ -235,3 +236,40 @@ def test_does_not_save_when_provider_output_is_invalid(tmp_path):
             text_generator=generator_for(post_data(source_ids=["PMID:bad"])),
         )
     assert not output_path.exists()
+
+
+@pytest.mark.parametrize(
+    "assessment_updates",
+    [
+        {"evidence_sufficient": False},
+        {"category": "insufficient_evidence"},
+    ],
+)
+def test_rejects_insufficient_brief_before_calling_provider(
+    tmp_path, assessment_updates
+):
+    brief = content_brief().model_copy(
+        update={
+            "evidence_assessment": content_brief().evidence_assessment.model_copy(
+                update=assessment_updates
+            )
+        }
+    )
+    provider_called = False
+
+    def unexpected_provider_call(_system, _user):
+        nonlocal provider_called
+        provider_called = True
+        return json.dumps(post_data())
+
+    with pytest.raises(InsufficientEvidenceError, match="Evidence is insufficient"):
+        generate_instagram_post(
+            brief,
+            [research_record()],
+            "Brand context.",
+            output_path=tmp_path / "draft.txt",
+            text_generator=unexpected_provider_call,
+        )
+
+    assert not provider_called
+    assert not (tmp_path / "draft.txt").exists()

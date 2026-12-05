@@ -11,13 +11,19 @@ from typing import Any
 from pydantic import ValidationError
 
 from src.content_pipeline import (
+    InsufficientEvidenceError,
     InvalidBriefResponseError,
     _validate_age_applicability,
     _validate_source_ids,
 )
 from src.llm_integration import generate_text
 from src.prompt_templates import render_prompt_template
-from src.schemas import ContentBrief, InstagramPostDraft, ResearchRecord
+from src.schemas import (
+    ContentBrief,
+    EvidenceStatus,
+    InstagramPostDraft,
+    ResearchRecord,
+)
 
 
 MAX_POST_CHARACTERS = 2_200
@@ -60,6 +66,7 @@ def generate_instagram_post(
 ) -> InstagramPostDraft:
     """Generate, validate, and save one readable Instagram post draft."""
     _validate_inputs(brief, research_records, brand_context, user_request)
+    _validate_evidence_sufficiency(brief)
     _validate_brief_traceability(brief, research_records)
 
     research_json = json.dumps(
@@ -123,6 +130,18 @@ def _validate_brief_traceability(
         raise InvalidPostResponseError(
             "The content brief is not traceable to supplied research."
         ) from error
+
+
+def _validate_evidence_sufficiency(brief: ContentBrief) -> None:
+    """Reject briefs that are not approved for evidence-grounded generation."""
+    assessment = brief.evidence_assessment
+    if (
+        not assessment.evidence_sufficient
+        or assessment.category == EvidenceStatus.INSUFFICIENT_EVIDENCE
+    ):
+        raise InsufficientEvidenceError(
+            f"Evidence is insufficient to generate a post for myth {brief.myth_id}."
+        )
 
 
 def _parse_post_response(response: str) -> InstagramPostDraft:
