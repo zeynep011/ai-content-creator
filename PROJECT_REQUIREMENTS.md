@@ -947,7 +947,7 @@ documented at card completion.
 | 2026-12-05 | Momina | Codex | FR-06 | Address PR #11 review feedback | Suppress the provider exception cause from formatted tracebacks and add a regression test using a fake secret. | `from None` added to the sanitized API error path; focused tests: 10 passed; full `tests/` suite: 51 passed, 1 skipped. | Yes | Reviewer-requested change only; awaiting peer verification. | PR #11 |
 | 2026-12-05 | TODO | Codex | FR-08 | Implement structured brief generation | Generate a schema-validated brief from supplied myth, research and brand context; accept only traceable source IDs and evidence-supported age applicability; stop when research is absent or evidence is insufficient. | Brief builder and dedicated prompt template implemented; full test suite: 83 passed, 1 skipped. | Yes | User approved the measurable acceptance criteria; peer review pending. | TODO |
 | 2026-12-05 | TODO | Codex | FR-09 | Implement prompt templates | Add caption generation and quality review prompts, refine the existing brief prompt, and preserve compatibility with the FR-08 renderer. | Three prompt templates implemented; loader and FR-08 compatibility tests: 17 passed. | Yes | User approved the narrowed criteria; peer review pending. | TODO |
-| 2026-12-05 | Momina | Codex | FR-10 | Implement publish-ready Instagram content | Reuse the validated FR-08 brief, FR-09 caption prompt, shared LLM wrapper and contracts to generate one traceable Instagram draft; enforce required fields, disclaimer, hashtags and the 2,200-character limit; save a readable draft for human review. | Approved criteria implemented; focused FR-10 and FR-09 prompt-rendering tests pending rerun. | Yes | Minor FR-10 dependency adjustment: clarified in the shared caption template that publishable-content length counts spaces and line breaks but excludes internal source IDs and reference metadata; FR-09 acceptance criteria, tasks and status remain unchanged. Peer review pending; no automated publishing or feedback loop implemented. | TODO |
+| 2026-12-05 | Momina | Codex | FR-10 | Implement publish-ready Instagram content | Reuse the validated FR-08 brief, FR-09 caption prompt, shared LLM wrapper and contracts to generate one traceable Instagram draft; enforce required fields, disclaimer, hashtags and the 2,200-character limit; save a readable draft for human review. | Approved criteria implemented; focused FR-10 and FR-09 prompt-rendering tests: 15 passed; full suite: 98 passed, 1 intentionally skipped; git diff check passed. | Yes | Minor FR-10 dependency adjustment: clarified in the shared caption template that publishable-content length counts spaces and line breaks but excludes internal source IDs and reference metadata; live API testing deferred to integrated MVP testing. Peer and human review pending; no automated publishing or feedback loop implemented. | TODO |
 
 Additional implementation prompts will be recorded
 throughout development.
@@ -978,7 +978,9 @@ disclaimer, rejects unsupported or duplicate citation IDs, enforces three to
 five hashtags and the 2,200-character publishable-content limit while
 excluding internal source IDs and reference metadata, and saves a readable
 draft under `outputs/` by default. Focused FR-10 and existing FR-09 prompt
-tests passed: 12. Full suite passed: 95 passed, 1 skipped.
+tests passed: 15. Full suite passed: 98 passed, 1 intentionally skipped.
+Git diff check passed. Live API testing is deferred to integrated MVP testing.
+Peer and human review remain pending.
 - Support the four Hivemind strategies.
 - Avoid unsupported scientific claims.
 - Preserve scientific source references.
