@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Growing Minds — Draft Preview</title>
+  <style>
+    :root {
+      --deep-teal: #244B4A;
+      --warm-ivory: #FAF7F0;
+      --sage-green: #A9BFAE;
+      --terracotta: #B96D50;
+      --muted-teal: #5C7770;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@600;700&display=swap');
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 16px;
+      background: var(--warm-ivory);
+      color: var(--deep-teal);
+      font-family: Inter, Arial, sans-serif;
+    }
+    .page { max-width: 760px; margin: 0 auto; }
+    .review-banner {
+      margin-bottom: 18px;
+      padding: 10px 14px;
+      border: 1px solid var(--terracotta);
+      border-radius: 8px;
+      color: var(--terracotta);
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+    .instagram-card {
+      overflow: hidden;
+      border: 1px solid var(--sage-green);
+      border-radius: 18px;
+      background: #ffffff;
+      box-shadow: 0 8px 24px rgba(36, 75, 74, 0.10);
+    }
+    .profile {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 18px 20px;
+    }
+    .profile-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--sage-green);
+      color: var(--deep-teal);
+      font-size: 1.35rem;
+    }
+    .profile-name { font-weight: 600; }
+    .profile-subtitle { margin-top: 3px; color: var(--muted-teal); font-size: 0.88rem; }
+    .post-art {
+      display: flex;
+      min-height: 430px;
+      align-items: center;
+      justify-content: center;
+      padding: 48px 32px;
+      background: color-mix(in srgb, var(--sage-green) 28%, var(--warm-ivory));
+      text-align: center;
+    }
+    .post-copy { max-width: 570px; }
+    .sprout { margin-bottom: 28px; color: var(--muted-teal); font-size: 3rem; }
+    .eyebrow {
+      color: var(--muted-teal);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    h1 {
+      margin: 22px 0 16px;
+      color: var(--deep-teal);
+      font-family: Lora, Georgia, serif;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      line-height: 1.2;
+    }
+    .rule { width: 58px; height: 3px; margin: 0 auto 18px; background: var(--sage-green); }
+    .practice-name { color: var(--muted-teal); }
+    .caption {
+      padding: 24px 22px 12px;
+      color: #263B3A;
+      font-size: 0.97rem;
+      line-height: 1.6;
+      white-space: normal;
+    }
+    .hashtags { padding: 0 22px 24px; color: var(--muted-teal); font-size: 0.9rem; }
+    .review-panel {
+      margin-top: 22px;
+      padding: 20px 22px;
+      border-left: 4px solid var(--terracotta);
+      border-radius: 10px;
+      background: #ffffff;
+      color: #263B3A;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .review-panel h2 { margin: 0 0 8px; color: var(--deep-teal); font-size: 1.1rem; }
+    .review-panel p { margin: 8px 0; }
+    .review-panel ul { margin: 10px 0 0; padding-left: 20px; }
+    .review-panel li { margin: 0 0 14px; }
+    .review-panel span { color: var(--muted-teal); }
+    .review-empty { color: var(--terracotta); }
+    .note { margin-top: 18px; color: var(--muted-teal); font-size: 0.82rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="review-banner">DRAFT — HUMAN REVIEW REQUIRED</div>
+    <article class="instagram-card">
+      <header class="profile">
+        <div class="profile-mark" aria-hidden="true">⌁</div>
+        <div>
+          <div class="profile-name">growingmindspsychology</div>
+          <div class="profile-subtitle">Child Psychology &amp; Parenting</div>
+        </div>
+      </header>
+      <section class="post-art">
+        <div class="post-copy">
+          <div class="sprout" aria-hidden="true">♧</div>
+          <div class="eyebrow">PARENTING MYTHS</div>
+          <h1>{{headline}}</h1>
+          <div class="rule"></div>
+          <div class="practice-name">Growing Minds Psychology</div>
+        </div>
+      </section>
+      <section class="caption">{{caption}}</section>
+      <div class="hashtags">{{hashtags}}</div>
+    </article>
+    <aside class="review-panel">
+      <h2>Research references — for human review only</h2>
+      <p>Verify the scientific claims, age applicability and limitations against the cited sources before approval.</p>
+      {{review_references}}
+    </aside>
+    <p class="note">Preview only. This content has not been approved or published.</p>
+  </main>
+</body>
+</html>
