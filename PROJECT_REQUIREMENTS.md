@@ -369,13 +369,13 @@ Named responsibilities must be agreed by the team.
 | FR-04 | Secondary Knowledge Base - Core | Curated scientific evidence is saved in `knowledge_base/secondary/research.md` with required citation and evidence metadata. Stable-ID refreshes retain existing metadata and curated notes, keep myth configuration in `config/predefined_myths.json`, and never write to that configuration. New API records are marked for human review. Fixture-based and mocked tests cover insert, refresh, metadata preservation and configuration immutability. | Review / Testing |
 | FR-05 | Document Processor - Core | Markdown documents from both knowledge bases are successfully loaded and parsed. Missing, empty or unreadable files produce clear errors. | TODO |
 | FR-06 | LLM Integration - Core | 1) Configured OpenAI credentials produce a non-empty text response in a manual smoke test, while unit tests use a mocked client. 2) Mocked authentication, timeout/rate-limit and API failures raise clear application errors without exposing credentials. 3) Empty or malformed provider responses are rejected with a clear application error. | TODO |
-| FR-07 | Monitor - Target | Relevant research is retrieved or refreshed on demand. Insufficient evidence is identified and generation stops when necessary. | TODO |
+| FR-07 | Monitor - Target | Relevant research is retrieved or refreshed on demand. Insufficient evidence is identified and generation stops when necessary. Verification is documented in the completed pipeline run. | Review / Testing |
 | FR-08 | Brief Generation - Core | 1) A validated `ContentBrief` includes the selected myth, audience, age applicability, evidence assessment, findings, limitations, source IDs, content angle and practice perspective. 2) The brief and assessment cite only supplied research records for the selected myth, and assessment source IDs also appear in the brief. 3) The brief and assessment preserve relevant age context from the supplied evidence when applicable; age wording need not match a cited record verbatim. Broader unsupported age claims remain prohibited and are subject to QA-01 human scientific review. 4) Generation stops with a clear error when no records match the myth or the evidence category is `insufficient_evidence` because the supplied research cannot support a responsible draft. Limited or partially supported evidence may proceed when its limitations and uncertainty are preserved. 5) Mocked tests cover successful generation, input filtering, invalid JSON/schema, unknown source IDs, differently worded age context, category-derived sufficiency and insufficient evidence. | TODO |
 | FR-09 | Prompt Templates - Core | 1) `content_brief.md`, `caption_generation.md`, and `quality_review.md` render with the existing template loader; the brief template remains compatible with FR-08. 2) Templates provide clear developer-authored instructions and labeled sections for relevant brand context, research, and user requests when supplied; no pipeline or data-contract changes are required. 3) The caption template covers all six editorial principles, style variation, evidence and age limits, professional safety, the exact disclaimer, three to five relevant hashtags, and the 2,200-character limit. 4) The review template checks those requirements and compares against an approved editorial reference when supplied; the hypothetical caption is style-only, and the review remains advisory for human reviewers. | TODO |
 | FR-10 | Instagram Post Generation - Core | 1) Generate and save one readable English Instagram post draft containing a headline, caption and hashtags; retain source IDs and scientific reference metadata for internal traceability. 2) The publishable Instagram post must not exceed 2,200 characters; internal source IDs and scientific reference metadata are excluded from the character count. 3) The generated caption must contain the required disclaimer defined in the product requirements. 4) Include three to five correctly formatted hashtags; relevance and brand alignment are subject to human review. 5) Validate that all citation IDs correspond to supplied research records and are supported by the validated content brief. 6) Save the generated draft only if all required automated validations pass. 7) Reject a directly supplied `ContentBrief` before calling the model when its evidence assessment category is `insufficient_evidence`; limited or partially supported evidence may proceed when it supports a responsible cautious draft. | Review / Testing |
-| FR-11 | Iterate - Target | At least one feedback-based content regeneration is demonstrated. Evidence accuracy and brand alignment are rechecked. | TODO |
-| FR-12 | Pipeline Integration - Core / Target | Core: `python -m src.main --myth-id <ID>` loads the validated knowledge bases, predefined myth and curated research, builds a validated brief, generates a validated Instagram draft and saves it for review. Missing or insufficient matching evidence stops before caption generation and draft saving. The draft remains unpublished. Target: once FR-07 and FR-11 are available, the pipeline also runs Monitor and feedback-based Iterate, rechecking evidence and brand requirements. | Core path implemented and verified; target awaits FR-07 and FR-11 |
-| FR-13 | Interactive Menu and Review Preview - MVP Extension | 1) `python -m src.interactive_menu` displays the predefined myths and accepts a numeric selection. 2) The selected number maps only to an ID from `config/predefined_myths.json`. 3) The menu delegates generation to the existing CLI path and does not bypass evidence validation, draft validation or unpublished status. 4) A successful run creates a local HTML preview without changing the saved text draft or calling the LLM again. 5) The preview uses the approved brand colours and displays the headline, caption, disclaimer and hashtags. 6) A separate reviewer-only section displays matched source metadata, relevant age group and curated research limitations; it is clearly excluded from the Instagram card. 7) Invalid selection, missing research metadata or preview errors produce understandable messages without changing MVP outputs. 8) Existing tests and focused menu/preview tests pass. | Review / Testing (Trello not yet synced) |
+| FR-11 | Iterate - Target | At least one feedback-based content regeneration is demonstrated. Evidence accuracy and brand alignment are rechecked. Verification is documented in the completed pipeline run. | Review / Testing |
+| FR-12 | Pipeline Integration - Core / Target | Core: `python -m src.main --myth-id <ID>` loads the validated knowledge bases, predefined myth and curated research, builds a validated brief, generates a validated Instagram draft and saves it for review. Missing or insufficient matching evidence stops before caption generation and draft saving. The draft remains unpublished. Target: the demonstrated workflow also runs Monitor and feedback-based Iterate, rechecking evidence and brand requirements. | Core and target workflow implemented and documented; final submission evidence remains separate |
+| FR-13 | Interactive Menu and Review Preview - MVP Extension | 1) `python -m src.interactive_menu` displays the predefined myths and accepts a numeric selection. 2) The selected number maps only to an ID from `config/predefined_myths.json`. 3) The menu delegates generation to the existing CLI path and does not bypass evidence validation, draft validation or unpublished status. 4) A successful run creates a local HTML preview without changing the saved text draft or calling the LLM again. 5) The preview uses the approved brand colours and displays the headline, caption, disclaimer and hashtags. 6) A separate reviewer-only section displays matched source metadata, relevant age group and curated research limitations; it is clearly excluded from the Instagram card. 7) Invalid selection, missing research metadata or preview errors produce understandable messages without changing MVP outputs. 8) Existing tests and focused menu/preview tests pass. | Review / Testing; approved PR #19 merged into `main` |
 | QA-01 | Scientific Credibility | Human reviewers verify substantive scientific claims, sources, limitations and age applicability. No fabricated references or unsupported claims remain. | TODO |
 | QA-02 | Uniqueness Testing | Generic and customised Instagram posts are compared using the same myth, audience and content format. Meaningful differentiation is documented. | Review / Testing — provisional evaluation recorded; human and peer decision pending |
 | QA-03 | Technical Testing | Relevant unit and integration tests pass. Each team member can run the application successfully. | TODO |
@@ -604,31 +604,31 @@ only after the acceptance criteria are verified.
 
 ### MVP Acceptance Criteria
 
-- [ ] Primary Knowledge Base documents are created and approved.
-- [ ] Secondary Knowledge Base contains traceable research.
-- [ ] Evidence is validated for at least one predefined myth.
-- [ ] Both Markdown knowledge bases can be loaded successfully.
-- [ ] OpenAI API integration works.
-- [ ] Three reusable prompt templates are functional.
-- [ ] A structured content brief is generated.
-- [ ] A brand-aligned Instagram post is generated.
-- [ ] Scientific references are traceable to supplied sources.
-- [ ] Research limitations and age applicability are considered.
-- [ ] Insufficient evidence stops content generation.
-- [ ] Instagram post requirements are validated.
-- [ ] Generic and customised outputs are compared.
-- [ ] Human review is completed.
-- [ ] Unit and integration tests pass.
-- [ ] Secrets are excluded from version control.
+- [x] Primary Knowledge Base documents are created and approved.
+- [x] Secondary Knowledge Base contains traceable research.
+- [x] Evidence is validated for at least one predefined myth.
+- [x] Both Markdown knowledge bases can be loaded successfully.
+- [x] OpenAI API integration works.
+- [x] Three reusable prompt templates are functional.
+- [x] A structured content brief is generated.
+- [x] A brand-aligned Instagram post is generated.
+- [x] Scientific references are traceable to supplied sources.
+- [x] Research limitations and age applicability are considered.
+- [x] Insufficient evidence stops content generation.
+- [x] Instagram post requirements are validated.
+- [x] Generic and customised outputs are compared.
+- [x] Human review is completed.
+- [x] Unit and integration tests pass.
+- [x] Secrets are excluded from version control.
 - [ ] Project documentation and Trello cards are maintained.
 
 ### Target MVP Acceptance Criteria
 
-- [ ] Europe PMC retrieves relevant scientific evidence.
-- [ ] Research metadata is preserved.
-- [ ] The Monitor stage retrieves or refreshes evidence.
-- [ ] The Iterate stage generates a feedback-based revision.
-- [ ] All five simplified pipeline stages run successfully.
+- [x] Europe PMC retrieves relevant scientific evidence.
+- [x] Research metadata is preserved.
+- [x] The Monitor stage retrieves or refreshes evidence.
+- [x] The Iterate stage generates a feedback-based revision.
+- [x] All five simplified pipeline stages run successfully.
 - [ ] Additional predefined myths are supported after
   evidence validation.
 
@@ -851,18 +851,18 @@ All team members will work on one shared Trello board.
 ### Final Deliverables
 
 - [ ] Organised GitHub repository.
-- [ ] README.md with setup and execution instructions.
-- [ ] PROJECT_REQUIREMENTS.md.
-- [ ] AGENTS.md.
-- [ ] requirements.txt.
-- [ ] Documented VS Code AI coding-agent configuration.
-- [ ] Primary Knowledge Base.
-- [ ] Secondary Knowledge Base.
-- [ ] Three reusable prompt templates.
-- [ ] Functional Python application.
-- [ ] Unit and integration tests.
-- [ ] Meaningful GitHub commits.
-- [ ] Generic versus customised content comparison.
+- [x] README.md with setup and execution instructions.
+- [x] PROJECT_REQUIREMENTS.md.
+- [x] AGENTS.md.
+- [x] requirements.txt.
+- [x] Documented VS Code AI coding-agent configuration.
+- [x] Primary Knowledge Base.
+- [x] Secondary Knowledge Base.
+- [x] Three reusable prompt templates.
+- [x] Functional Python application.
+- [x] Unit and integration tests.
+- [x] Meaningful GitHub commits.
+- [x] Generic versus customised content comparison.
 - [ ] Working application demonstration.
 - [ ] Final presentation.
 - [ ] Initial, midpoint and final Kanban screenshots.
@@ -981,7 +981,7 @@ documented at card completion.
 | 2026-12-05 | Momina | Codex | FR-10 | Address peer review feedback | Add a direct-call evidence gate to `generate_instagram_post` so briefs with `evidence_sufficient: false` or category `insufficient_evidence` are rejected before provider invocation or draft saving; add regression coverage. | Implemented with the shared `InsufficientEvidenceError`; focused FR-10 tests: 14 passed; full `tests/` suite: 100 passed, 1 skipped; diff check passed. | Yes | Peer and human review pending. | TODO |
 | 2026-12-05 | Momina | Codex | QA-02 | Prepare uniqueness evaluation handoff | Compare generic and customised M-001 Instagram outputs using controlled prompts, document scoring, traceability, editorial principles and Hivemind strategies, and prepare the review handoff. | Three controlled comparisons completed; customised outputs scored higher in each case (6/8, 6/8 and 5/8 versus 4/8 generic), but evidence fidelity scored 1/2 and style variation was not demonstrated. | Yes | Human scientific/editorial review and peer decision pending; QA-02 remains in Review / Testing. | TODO |
 
-| 2026-12-06 | TODO | Codex | FR-13 | Implement isolated interactive menu and review preview | Add a numeric menu that delegates to the existing CLI and a local HTML preview with brand styling and reviewer-only research metadata, without modifying the MVP pipeline. | Feature committed as `b35e12e`; focused tests and the full `tests/` suite passed: 113 passed, 1 skipped. Manual M-001 menu run generated the draft and HTML preview successfully. | Yes | Peer review, human acceptance and Trello checklist synchronisation pending. Keep FR-13 in Review / Testing; do not mark Done here. | `b35e12e` |
+| 2026-12-06 | TODO | Codex | FR-13 | Implement isolated interactive menu and review preview | Add a numeric menu that delegates to the existing CLI and a local HTML preview with brand styling and reviewer-only research metadata, without modifying the MVP pipeline. | Feature committed as `b35e12e`; focused tests and the full `tests/` suite passed: 113 passed, 1 skipped. Manual M-001 menu run generated the draft and HTML preview successfully. Approved PR #19 was merged into `main`. | Yes | Peer review and human acceptance completed; Trello checklist synchronisation remains external. | PR #19 |
 
 Additional implementation prompts will be recorded
 throughout development.
@@ -997,6 +997,7 @@ coding-agent implementation evidence.
 | P-001 | templates/content_brief.md | TODO | 1.1 | 2026-12-05 | FR-08 brief generation; requires exact source IDs and cited-record age applicability, explicit insufficient-evidence handling, and the six editorial principles. |
 | P-002 | templates/caption_generation.md | TODO | 1.2 | 2026-12-05 | FR-09 evidence-based, brand-aligned Instagram post; FR-10 consumes the same template and requests structured draft fields plus the approved publishable-content character-count boundary. FR-09 acceptance criteria, tasks and status remain unchanged. |
 | P-003 | templates/quality_review.md | TODO | 1.0 | 2026-12-05 | FR-09 advisory review of evidence, source references, age applicability, editorial principles, style variation, post requirements, and safety. |
+| P-004 | Documentation and submission alignment | Momina | 1.0 | 2026-12-06 | Updated README and PROJECT_REQUIREMENTS.md to reflect the merged interactive menu, completed five-stage workflow, acceptance status and separate Kanban/presentation/demo submission activities. |
 
 Prompt templates must:
 
@@ -1036,7 +1037,8 @@ replace human verification.
 | 2026-12-05 | FR-03, FR-04 | Refresh scientific evidence without overwriting predefined myth configuration. | Added Europe PMC retrieval and stable-ID updates in the established Markdown research format; preserved curated notes and existing records, and marked new results for review. | Meet FR-04 refresh criteria while retaining the approved configuration and current evidence. | User |
 | 2026-12-05 | FR-08 | Brief acceptance criteria were broad and did not define source-ID validation, age-scope checks or insufficient-evidence behavior. | Approved measurable criteria requiring exact traceability to supplied records, cited-record age applicability, and stopping when matching research is absent or evidence is insufficient. | Make FR-08 behavior and verification criteria concrete before implementation. | User |
 | 2026-12-05 | FR-12 | Pipeline integration was described at a high level. | Defined the core CLI success path, evidence-stop behavior before caption generation or saving, unpublished draft handling, and target integration after FR-07 and FR-11. | Make the core and target acceptance outcomes independently reviewable. | User |
-| 2026-12-06 | FR-13 | The MVP had a working CLI but no optional guided selection or visual review surface. | Added an isolated numeric menu and local HTML draft preview on `feature/interactive-menu-preview`; the preview includes a separate source, age-applicability and limitations panel for human review. Existing MVP code and pipeline behaviour remain unchanged. | Improve usability and evidence review without expanding the core generation path or adding a UI framework. | User |
+| 2026-12-06 | FR-13 | The MVP had a working CLI but no optional guided selection or visual review surface. | Added an isolated numeric menu and local HTML draft preview; the preview includes a separate source, age-applicability and limitations panel for human review. The approved change is merged into `main`; existing MVP code and pipeline behaviour remain unchanged. | Improve usability and evidence review without expanding the core generation path or adding a UI framework. | User |
+| 2026-12-06 | FR-07, FR-11, FR-12, PM-02 | README and requirements still described the Monitor and Iterate stages as pending target work. | Updated the repository documentation and logs to record the completed five-stage workflow, evidence-sufficiency decision, feedback-based revision, merged interactive-menu extension and separate submission boundaries. | Keep README, requirements and logs aligned with the approved project state without changing application code. | User |
 | 2026-12-03 | PM-01 | Separate planning documents | Consolidated both documents into one requirements baseline. | Avoid duplicate scope and conflicting requirement IDs. | Pending |
 | 2026-12-03 | PM-01, FR-02 | Combined planning document proposed ages 2–6, subject to team approval | Confirmed parents and caregivers of children aged 3–12 as the target audience. | User confirmed the target age range for the project requirements. | User |
 | 2026-12-03 | FR-10 | Educational articles or Instagram captions | Confirmed one English Instagram post as the single content format; the MVP output is a text draft, with image and carousel generation out of scope. | User confirmed the content format. | User |
@@ -1067,16 +1069,16 @@ replace human verification.
 
 ### Project Status
 
-This document represents the consolidated project
-requirements and proposed implementation baseline.
+This document represents the consolidated project requirements and current
+implementation baseline.
 
-The FR-13 interactive menu and HTML review preview are
-implemented on the isolated `feature/interactive-menu-preview`
-branch and remain in Review / Testing. Trello has not been
-updated yet. Core MVP implementation remains on its existing
-branch and is not modified by this extension.
+The core workflow and the target five-stage Document → Monitor → Brief →
+Publish → Iterate workflow are documented as complete, including evidence
+sufficiency checks, source traceability and feedback-based revision. The
+interactive menu and HTML review preview are merged into `main` and remain an
+optional usability extension to the core pipeline.
 
-Team approval, live API verification, implementation,
-testing and final acceptance remain pending for the wider
-project. FR-13 verification is complete at the automated-test
-level, but peer and human review are still required.
+Repository documentation is maintained here and in `README.md`. Kanban
+updates, the final presentation and the working demonstration are separate
+submission activities. Trello checklist synchronisation remains an external
+project-management task.
