@@ -143,6 +143,30 @@ python -m src.main --myth-id M-001
 
 The command loads the primary and secondary knowledge bases, uses only curated research records, generates a validated content brief and Instagram draft, and saves the draft under `outputs/`. Choose an explicit destination with `--output path/to/draft.txt`, or give additional direction with `--user-request "..."`. If no matching evidence is available or the brief assessment finds the evidence insufficient, the command stops without generating or saving a caption. Drafts are for human review and are not published automatically.
 
+### Optional interactive menu and review preview
+
+The isolated MVP extension provides a numeric terminal menu while preserving
+the existing CLI pipeline:
+
+```powershell
+python -m src.interactive_menu
+```
+
+The menu delegates generation to the existing `src.main` path. After a
+successful draft is saved, it creates a local HTML preview beside the text
+draft:
+
+```text
+outputs/instagram_draft_M-001_preview.html
+```
+
+The preview uses the approved brand colours and shows the Instagram-style
+draft separately from an internal research-review panel. The review panel
+contains matched source metadata, age applicability and curated limitations;
+it is not part of the Instagram post and does not approve or publish content.
+This is an optional extension on `feature/interactive-menu-preview`; the core
+MVP command and pipeline remain unchanged.
+
 ## Run tests and API smoke checks
 
 From the repository root, run the unit and mocked integration suite with:

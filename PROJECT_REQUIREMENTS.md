@@ -148,6 +148,9 @@ a documented team decision.
 ### Could Have
 
 - [ ] Create a simple Gradio user interface.
+- [ ] Add an optional interactive CLI menu and local HTML draft preview on top
+  of the existing MVP CLI. The extension must preserve the existing pipeline,
+  evidence gates and draft-only workflow.
 - [ ] Allow users to enter custom parenting myths if
   evidence relevance and sufficiency can be controlled.
 
@@ -372,6 +375,7 @@ Named responsibilities must be agreed by the team.
 | FR-10 | Instagram Post Generation - Core | 1) Generate and save one readable English Instagram post draft containing a headline, caption and hashtags; retain source IDs and scientific reference metadata for internal traceability. 2) The publishable Instagram post must not exceed 2,200 characters; internal source IDs and scientific reference metadata are excluded from the character count. 3) The generated caption must contain the required disclaimer defined in the product requirements. 4) Include three to five correctly formatted hashtags; relevance and brand alignment are subject to human review. 5) Validate that all citation IDs correspond to supplied research records and are supported by the validated content brief. 6) Save the generated draft only if all required automated validations pass. 7) Reject a directly supplied `ContentBrief` before calling the model when its evidence assessment category is `insufficient_evidence`; limited or partially supported evidence may proceed when it supports a responsible cautious draft. | Review / Testing |
 | FR-11 | Iterate - Target | At least one feedback-based content regeneration is demonstrated. Evidence accuracy and brand alignment are rechecked. | TODO |
 | FR-12 | Pipeline Integration - Core / Target | Core: `python -m src.main --myth-id <ID>` loads the validated knowledge bases, predefined myth and curated research, builds a validated brief, generates a validated Instagram draft and saves it for review. Missing or insufficient matching evidence stops before caption generation and draft saving. The draft remains unpublished. Target: once FR-07 and FR-11 are available, the pipeline also runs Monitor and feedback-based Iterate, rechecking evidence and brand requirements. | Core path implemented and verified; target awaits FR-07 and FR-11 |
+| FR-13 | Interactive Menu and Review Preview - MVP Extension | 1) `python -m src.interactive_menu` displays the predefined myths and accepts a numeric selection. 2) The selected number maps only to an ID from `config/predefined_myths.json`. 3) The menu delegates generation to the existing CLI path and does not bypass evidence validation, draft validation or unpublished status. 4) A successful run creates a local HTML preview without changing the saved text draft or calling the LLM again. 5) The preview uses the approved brand colours and displays the headline, caption, disclaimer and hashtags. 6) A separate reviewer-only section displays matched source metadata, relevant age group and curated research limitations; it is clearly excluded from the Instagram card. 7) Invalid selection, missing research metadata or preview errors produce understandable messages without changing MVP outputs. 8) Existing tests and focused menu/preview tests pass. | Review / Testing (Trello not yet synced) |
 | QA-01 | Scientific Credibility | Human reviewers verify substantive scientific claims, sources, limitations and age applicability. No fabricated references or unsupported claims remain. | TODO |
 | QA-02 | Uniqueness Testing | Generic and customised Instagram posts are compared using the same myth, audience and content format. Meaningful differentiation is documented. | Review / Testing — provisional evaluation recorded; human and peer decision pending |
 | QA-03 | Technical Testing | Relevant unit and integration tests pass. Each team member can run the application successfully. | TODO |
@@ -977,6 +981,8 @@ documented at card completion.
 | 2026-12-05 | Momina | Codex | FR-10 | Address peer review feedback | Add a direct-call evidence gate to `generate_instagram_post` so briefs with `evidence_sufficient: false` or category `insufficient_evidence` are rejected before provider invocation or draft saving; add regression coverage. | Implemented with the shared `InsufficientEvidenceError`; focused FR-10 tests: 14 passed; full `tests/` suite: 100 passed, 1 skipped; diff check passed. | Yes | Peer and human review pending. | TODO |
 | 2026-12-05 | Momina | Codex | QA-02 | Prepare uniqueness evaluation handoff | Compare generic and customised M-001 Instagram outputs using controlled prompts, document scoring, traceability, editorial principles and Hivemind strategies, and prepare the review handoff. | Three controlled comparisons completed; customised outputs scored higher in each case (6/8, 6/8 and 5/8 versus 4/8 generic), but evidence fidelity scored 1/2 and style variation was not demonstrated. | Yes | Human scientific/editorial review and peer decision pending; QA-02 remains in Review / Testing. | TODO |
 
+| 2026-12-06 | TODO | Codex | FR-13 | Implement isolated interactive menu and review preview | Add a numeric menu that delegates to the existing CLI and a local HTML preview with brand styling and reviewer-only research metadata, without modifying the MVP pipeline. | Feature committed as `b35e12e`; focused tests and the full `tests/` suite passed: 113 passed, 1 skipped. Manual M-001 menu run generated the draft and HTML preview successfully. | Yes | Peer review, human acceptance and Trello checklist synchronisation pending. Keep FR-13 in Review / Testing; do not mark Done here. | `b35e12e` |
+
 Additional implementation prompts will be recorded
 throughout development.
 
@@ -1030,6 +1036,7 @@ replace human verification.
 | 2026-12-05 | FR-03, FR-04 | Refresh scientific evidence without overwriting predefined myth configuration. | Added Europe PMC retrieval and stable-ID updates in the established Markdown research format; preserved curated notes and existing records, and marked new results for review. | Meet FR-04 refresh criteria while retaining the approved configuration and current evidence. | User |
 | 2026-12-05 | FR-08 | Brief acceptance criteria were broad and did not define source-ID validation, age-scope checks or insufficient-evidence behavior. | Approved measurable criteria requiring exact traceability to supplied records, cited-record age applicability, and stopping when matching research is absent or evidence is insufficient. | Make FR-08 behavior and verification criteria concrete before implementation. | User |
 | 2026-12-05 | FR-12 | Pipeline integration was described at a high level. | Defined the core CLI success path, evidence-stop behavior before caption generation or saving, unpublished draft handling, and target integration after FR-07 and FR-11. | Make the core and target acceptance outcomes independently reviewable. | User |
+| 2026-12-06 | FR-13 | The MVP had a working CLI but no optional guided selection or visual review surface. | Added an isolated numeric menu and local HTML draft preview on `feature/interactive-menu-preview`; the preview includes a separate source, age-applicability and limitations panel for human review. Existing MVP code and pipeline behaviour remain unchanged. | Improve usability and evidence review without expanding the core generation path or adding a UI framework. | User |
 | 2026-12-03 | PM-01 | Separate planning documents | Consolidated both documents into one requirements baseline. | Avoid duplicate scope and conflicting requirement IDs. | Pending |
 | 2026-12-03 | PM-01, FR-02 | Combined planning document proposed ages 2–6, subject to team approval | Confirmed parents and caregivers of children aged 3–12 as the target audience. | User confirmed the target age range for the project requirements. | User |
 | 2026-12-03 | FR-10 | Educational articles or Instagram captions | Confirmed one English Instagram post as the single content format; the MVP output is a text draft, with image and carousel generation out of scope. | User confirmed the content format. | User |
@@ -1063,5 +1070,13 @@ replace human verification.
 This document represents the consolidated project
 requirements and proposed implementation baseline.
 
+The FR-13 interactive menu and HTML review preview are
+implemented on the isolated `feature/interactive-menu-preview`
+branch and remain in Review / Testing. Trello has not been
+updated yet. Core MVP implementation remains on its existing
+branch and is not modified by this extension.
+
 Team approval, live API verification, implementation,
-testing and final acceptance remain pending.
+testing and final acceptance remain pending for the wider
+project. FR-13 verification is complete at the automated-test
+level, but peer and human review are still required.
