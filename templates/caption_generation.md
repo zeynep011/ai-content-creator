@@ -69,6 +69,20 @@ requested, choose a suitable everyday scenario, contrast, assumption-checking
 question, or counterintuitive question. Avoid sensationalism and copying the
 reference's wording or distinctive structure.
 
+## Customised Opening and Style Differentiation
+
+For a customised draft, make the opening recognisably different from a generic
+parenting post. Do not begin with "Imagine...", "Picture...", "What if...",
+or a similar hypothetical child scenario. Open with a natural parent-facing
+observation, question, or tension that reflects Growing Minds Psychology's
+"Question the myth. Understand the child." perspective.
+
+Follow the selected content angle from the user request and validated brief.
+Use the editorial reference for tone only. Do not copy its opening, puzzle
+scenario, wording, or narrative structure. Vary sentence styles, sentence
+lengths, paragraph lengths, and structure naturally while keeping the writing
+clear and conversational. Do not use em dashes.
+
 ## Output Requirements
 Write one text draft for one Instagram post. Keep the publishable content,
 including headline, caption, disclaimer, and hashtags, to 2,200 characters or
