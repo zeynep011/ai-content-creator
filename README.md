@@ -129,7 +129,7 @@ The refresh reads the existing myth configuration and only writes the research d
 
 The repository contains the initial project scaffold and curated FR-04 research records for myth M-001. FR-02 feasibility evidence confirms that the M-001 records are relevant, traceable and limited to the documented age coverage of approximately 10–11 years within the 3–12 target audience. The records do not support generalisation to ages 3–9 or 12.
 
-The repository includes an on-demand Europe PMC refresh wrapper and the core brief-to-draft CLI. The CLI uses curated research already in the secondary knowledge base; it does not refresh Europe PMC automatically. New API records need human review before use. Live Monitor and feedback-based Iterate remain target extensions pending FR-07 and FR-11.
+The repository includes an on-demand Europe PMC refresh wrapper, the core brief-to-draft CLI, and the documented five-stage workflow: Document, Monitor, Brief, Publish and Iterate. The Monitor stage retrieves or refreshes evidence on demand, preserves source metadata and applies an evidence-sufficiency decision before generation. The Iterate stage applies human feedback and rechecks evidence, limitations and brand alignment before a revised draft is accepted. New API records require human review before use.
 
 The FR-02 Europe PMC smoke test used PMID 9686450 with `EXT_ID:9686450 AND SRC:MED`, `format=json` and `pageSize=1`. The verified local response used API version 6.9, returned `hitCount: 1`, identified PMID `9686450` from source `MED`, listed authors Mueller CM and Dweck CS, and reported publication year 1998. JSON parsing succeeded. This records FR-02 feasibility evidence; the on-demand production refresh wrapper is implemented under FR-03. See [PROJECT_REQUIREMENTS.md](PROJECT_REQUIREMENTS.md) for the functional requirements and acceptance criteria.
 
@@ -164,15 +164,15 @@ The preview uses the approved brand colours and shows the Instagram-style
 draft separately from an internal research-review panel. The review panel
 contains matched source metadata, age applicability and curated limitations;
 it is not part of the Instagram post and does not approve or publish content.
-This is an optional extension on `feature/interactive-menu-preview`; the core
-MVP command and pipeline remain unchanged.
+This optional usability extension is merged into `main`; the core MVP command
+and pipeline remain unchanged.
 
 ## Run tests and API smoke checks
 
 From the repository root, run the unit and mocked integration suite with:
 
 ```powershell
-python -m pytest -v
+python -m pytest tests -v
 ```
 
 The optional live Europe PMC smoke test checks that the public API returns a parseable response for the known PMID. It requires outbound network access.
